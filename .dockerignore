@@ -6,6 +6,8 @@ __pycache__
 *.pyc
 .pytest_cache
 .ruff_cache
+# Product docs, slides, BA spec — not needed at runtime
+docs/
 *.md
 # The RAG source docs are read at runtime (admin AI-oversight page), unlike the
 # repo's own docs above.

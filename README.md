@@ -46,6 +46,18 @@ Vunli là một AI agent (LangGraph + Gemini) tích hợp trong web app quản l
 | Auth | bcrypt password hash + JWT trong httpOnly cookie |
 | Observability | Structured logging + correlation ID middleware, cost/latency/error tracking, email alerting |
 
+## Tài liệu
+
+| Tài liệu | Nội dung |
+|---|---|
+| [Pitch Deck](docs/presentation/Vunli-Pitch-Deck.pptx) · [dàn ý & kịch bản demo](docs/presentation/README.md) | Slide Demo Day, cấu trúc 10 slide, kịch bản demo |
+| [Product Brief](docs/Vunli_Product_Brief_A2.docx) | Tóm tắt sản phẩm |
+| [Sơ đồ kiến trúc](docs/architecture_diagram.md) · [ARCHITECTURE.md](docs/ARCHITECTURE.md) | Kiến trúc hệ thống, agent loop, ERD, deploy |
+| [BA Spec](docs/ba/Vunli-BA-Spec.md) | Tài liệu Business Analysis đầy đủ |
+| [Luồng người dùng mẫu](docs/user-flow-mau.md) | Hành trình người dùng từ đăng ký đến báo cáo |
+| [Evaluation Report](docs/eval/report.md) | Metrics, RAG quality, latency, test case với LLM thật |
+| [Phản hồi người dùng](docs/feedback.md) | Tổng hợp feedback & kế hoạch cải tiến |
+
 ## Deploy lên Render (miễn phí)
 
 Repo có sẵn [`render.yaml`](render.yaml) (Render Blueprint) tạo 2 web service: `vunli-backend` (FastAPI) và `vunli-frontend` (Next.js). Database dùng **Neon** (Postgres free).
@@ -173,6 +185,7 @@ Ngoài chat, có thể thử trực tiếp: import file sao kê CSV/Excel ở `/
 ├── knowledge_base/            # Tài liệu nguồn cho RAG
 ├── data/chroma/               # Index RAG dựng sẵn
 ├── scripts/                   # seed_db.py, ingest_knowledge.py
+├── docs/                      # Pitch deck, product brief, kiến trúc, BA spec, eval report
 ├── Dockerfile                 # Backend image
 ├── docker-compose.yml         # Chạy local: postgres + backend + frontend
 └── render.yaml                # Render Blueprint
