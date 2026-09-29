@@ -1,0 +1,75 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-finmate}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-finmate}
+      POSTGRES_DB: ${POSTGRES_DB:-finmate}
+    ports:
+      # Published so host-run tools (a local `uvicorn`/`alembic`/`pytest` outside
+      # Docker) can reach it too via localhost:5432 — .env's DATABASE_URL now points
+      # here by default, matching the backend container's own postgres connection.
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-finmate} -d ${POSTGRES_DB:-finmate}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      # Overrides .env's value (compose `environment:` wins over `env_file:`) without
+      # touching the shared .env used by local dev/pytest — those need "lax" (Secure
+      # cookies don't survive the test client's plain http://test transport). Only
+      # cross-origin deployments (frontend/backend on separate origins, e.g. two
+      # tunnel subdomains) need this set to "none": AUTH_COOKIE_SAMESITE=none docker compose up -d backend
+      AUTH_COOKIE_SAMESITE: ${AUTH_COOKIE_SAMESITE:-lax}
+      # .env's DATABASE_URL already points at postgres, but at "localhost" (correct
+      # for host-run tools). Inside the Docker network the backend container must
+      # instead reach postgres by its service name — this override swaps just that
+      # hostname, it's not a database-engine switch (both sides are Postgres).
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-finmate}:${POSTGRES_PASSWORD:-finmate}@postgres:5432/${POSTGRES_DB:-finmate}
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        # Baked into the client bundle at build time — must be the URL the BROWSER
+        # can reach, not the internal Docker service name (the backend container's
+        # 8000 is published to the host above, so localhost is correct here too).
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+        NEXT_PUBLIC_GOOGLE_CLIENT_ID: ${NEXT_PUBLIC_GOOGLE_CLIENT_ID:-}
+        # Server-side rewrite target (see next.config.ts) — always the backend's
+        # internal compose service name, unlike NEXT_PUBLIC_API_URL above which must
+        # stay browser-reachable (localhost). Not meant to be overridden via .env.
+        INTERNAL_API_URL: http://backend:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

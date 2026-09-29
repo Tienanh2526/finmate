@@ -1,0 +1,33 @@
+# Core
+fastapi>=0.115.0
+uvicorn[standard]>=0.34.0
+pydantic>=2.10.0
+pydantic-settings>=2.7.0
+python-dotenv>=1.0.0
+python-multipart>=0.0.20  # required by FastAPI for multipart/form file uploads (CSV import)
+openpyxl>=3.1.0  # reads .xlsx bank statements for CSV/Excel import (src/services/csv_import.py)
+httpx>=0.28.0  # outbound HTTP (SePay, Resend, Tavily)
+
+# AI / LangChain
+langchain>=0.3.0
+langchain-openai>=0.3.0
+langchain-google-genai>=2.0.0
+# Used directly for Gemini Google Search grounding in the web RAG service.
+google-genai>=2.16.0
+langgraph>=0.2.0
+langsmith>=0.1.0
+
+# Database
+sqlalchemy[asyncio]>=2.0.0
+alembic>=1.14.0
+aiosqlite>=0.20.0
+asyncpg>=0.30.0
+
+# Auth
+bcrypt>=4.2.0
+pyjwt>=2.9.0
+google-auth>=2.38.0
+
+# Vector Store — used by the real-document RAG knowledge base (src/services/knowledge_base.py)
+chromadb>=0.5.0
+langchain-chroma>=0.2.0

@@ -1,0 +1,21 @@
+.git
+.gitignore
+.env
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+*.md
+# The RAG source docs are read at runtime (admin AI-oversight page), unlike the
+# repo's own docs above.
+!knowledge_base/*.md
+.dockerignore
+docker-compose.yml
+render.yaml
+# Not needed in the backend image at all — the frontend is its own service/image.
+frontend/
+node_modules/
+.next/
+# Runtime user uploads never belong in the image; the prebuilt data/chroma index does.
+data/chat_uploads/

@@ -1,0 +1,89 @@
+# Render Blueprint — New > Blueprint > chọn repo này. Tạo 2 web service (free):
+#   vunli-backend  (FastAPI, Dockerfile ở gốc repo)
+#   vunli-frontend (Next.js, frontend/Dockerfile)
+# Database dùng Postgres ngoài (Neon free) — dán URL vào DATABASE_URL, dạng
+# postgresql://...?sslmode=require dùng được nguyên văn (src/config.py tự chuyển
+# sang driver asyncpg).
+# Các biến `sync: false` Render sẽ hỏi khi tạo Blueprint.
+
+services:
+  - type: web
+    name: vunli-backend
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: SEPAY_ACCOUNT_HASH_SECRET
+        generateValue: true
+      - key: OTP_DEBUG
+        value: "false"
+      # URL của vunli-frontend, vd https://vunli-frontend.onrender.com
+      - key: CORS_ORIGINS
+        sync: false
+      - key: AUTH_COOKIE_SAMESITE
+        value: lax
+      - key: AGENT_VERSION
+        value: render-v1
+      - key: SEED_DEMO_DATA
+        value: "true"
+      - key: ADMIN_ALERT_EMAIL
+        sync: false
+      # Render chặn SMTP ở gói free — gửi OTP qua Resend (HTTPS)
+      - key: EMAIL_PROVIDER
+        value: resend
+      - key: RESEND_API_KEY
+        sync: false
+      - key: RESEND_FROM_EMAIL
+        value: onboarding@resend.dev
+      - key: LLM_PROVIDER
+        value: openai
+      - key: MODEL_NAME
+        value: gpt-4o-mini
+      - key: WEB_RESEARCH_MODEL
+        value: gpt-4o-mini
+      - key: OPENAI_API_KEY
+        sync: false
+      # Embeddings (RAG knowledge base) luôn dùng Gemini
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: LANGCHAIN_API_KEY
+        sync: false
+      - key: LANGCHAIN_TRACING_V2
+        value: "true"
+      - key: LANGCHAIN_PROJECT
+        value: vunli-agent
+      - key: SEPAY_MODE
+        value: test
+      - key: SEPAY_API_TOKEN
+        sync: false
+      - key: SEPAY_WEBHOOK_SECRET
+        sync: false
+
+  - type: web
+    name: vunli-frontend
+    runtime: docker
+    plan: free
+    region: singapore
+    rootDir: frontend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    envVars:
+      # URL công khai của vunli-backend, vd https://vunli-backend.onrender.com —
+      # dùng lúc BUILD (next.config.ts rewrite /api/*), đổi xong phải redeploy.
+      - key: INTERNAL_API_URL
+        sync: false
+      - key: NEXT_PUBLIC_GOOGLE_CLIENT_ID
+        sync: false

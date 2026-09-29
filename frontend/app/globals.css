@@ -1,0 +1,258 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Be Vietnam Pro', sans-serif;
+  --color-primary: #10b981;
+  --color-primary-dark: #059669;
+  --color-navy: #0f172a;
+  --color-navy-light: #1e293b;
+  --color-surface: #f8fafc;
+  --color-card: #ffffff;
+  --color-border: #e2e8f0;
+  --color-muted: #64748b;
+  --color-danger: #ef4444;
+  --color-warning: #f59e0b;
+  --color-success: #10b981;
+
+  /* Warmer, slightly deeper page background than Tailwind's default slate-50
+     (#f8fafc) — the old value sat almost flush with white cards (~1-2%
+     lightness step), reading as flat/overexposed. Overriding the token (not
+     --color-surface, which the landing page owns separately) keeps every
+     `bg-slate-50` across the app in sync. */
+  --color-slate-50: #f1f4ef;
+
+  /* "Nhịp sống tài chính" redesign — Dashboard + user sidebar only (see
+     ARCHITECTURE.md / dashboard redesign notes). A tonal green scale (Material
+     Green 50/200/400/900) instead of the app-wide emerald, kept scoped rather
+     than replacing --color-primary everywhere so the rest of the app is untouched. */
+  --color-rhythm-50: #E8F5E9;
+  --color-rhythm-200: #A5D6A7;
+  --color-rhythm-400: #66BB6A;
+  --color-rhythm-900: #1B5E20;
+}
+
+.font-rhythm,
+.font-landing-body,
+.font-landing-heading {
+  font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Buttons and selects don't get a pointer cursor by default in Tailwind's
+   preflight (removed in v3+ for accessibility reasons) — every clickable
+   control across the app should still show the hand cursor on hover so it
+   reads as interactive. Text inputs are deliberately excluded — they keep the
+   native text (I-beam) cursor, which is the correct affordance for typing. */
+button:not(:disabled),
+select:not(:disabled),
+input[type="month"]:not(:disabled),
+input[type="date"]:not(:disabled),
+input[type="week"]:not(:disabled),
+input[type="checkbox"]:not(:disabled),
+input[type="radio"]:not(:disabled),
+[role="button"]:not([aria-disabled="true"]) {
+  cursor: pointer;
+}
+button:disabled,
+select:disabled,
+input[type="month"]:disabled,
+input[type="date"]:disabled,
+input[type="week"]:disabled,
+input[type="checkbox"]:disabled,
+input[type="radio"]:disabled,
+[role="button"][aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+/* Chrome renders the calendar icon as a pseudo-element inside the input, which
+   doesn't automatically inherit the cursor rule above. */
+input[type="month"]::-webkit-calendar-picker-indicator,
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="week"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  background-color: #f1f4ef;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Sidebar scrollbar hidden */
+.sidebar-scroll {
+  scrollbar-width: none;
+}
+.sidebar-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Transition defaults */
+.transition-fast {
+  transition: all 0.15s ease;
+}
+
+/* Site-wide hover feel: cards lift with a deeper shadow, icon buttons scale up
+   slightly. Applied alongside .transition-fast so the lift itself animates. */
+.hover-lift {
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px -8px rgb(15 23 42 / 0.12);
+}
+
+.hover-lift-sm {
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+.hover-lift-sm:hover {
+  transform: scale(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hover-lift,
+  .hover-lift-sm {
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .hover-lift:hover,
+  .hover-lift-sm:hover {
+    transform: none;
+  }
+}
+
+/* Chart tooltip */
+.recharts-tooltip-wrapper {
+  outline: none !important;
+}
+
+/* Ambient background orbs (login/register) — slow drift, never distracting */
+@keyframes orb-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(3%, -4%) scale(1.06); }
+}
+
+.animate-orb-drift {
+  animation: orb-drift 22s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orb-drift {
+    animation: none;
+  }
+}
+
+/* Login page feature-card visuals — each animation echoes what its card claims
+   (a live report, the AI "thinking", a goal filling up, a security check) rather
+   than generic decorative motion. */
+@keyframes bars-grow {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+.animate-bars-grow {
+  animation: bars-grow 1.8s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+@keyframes typing-dot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+.animate-typing-dot {
+  animation: typing-dot 1.3s ease-in-out infinite;
+}
+
+@keyframes ring-fill {
+  0% { stroke-dashoffset: 100; }
+  65%, 100% { stroke-dashoffset: 24; }
+}
+.animate-ring-fill {
+  animation: ring-fill 2.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes shield-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.35; }
+  50% { transform: scale(1.4); opacity: 0; }
+}
+.animate-shield-pulse {
+  animation: shield-pulse 2.2s ease-out infinite;
+}
+
+@keyframes check-draw {
+  0%, 20% { stroke-dashoffset: 12; opacity: 0; }
+  40%, 85% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+.animate-check-draw {
+  animation: check-draw 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bars-grow, .animate-typing-dot, .animate-ring-fill, .animate-shield-pulse, .animate-check-draw {
+    animation: none;
+  }
+}
+
+/* Login page ambient background — faint currency symbols/trend arrows drifting behind
+   the content, same restrained opacity as the existing orb blobs (texture, not clipart). */
+@keyframes money-float {
+  0%, 100% { transform: translate(0, 0) rotate(var(--money-rot-from, -6deg)); }
+  50% { transform: translate(var(--money-drift-x, 10px), var(--money-drift-y, -22px)) rotate(var(--money-rot-to, 6deg)); }
+}
+.animate-money-float {
+  animation: money-float var(--money-duration, 9s) ease-in-out infinite;
+  animation-delay: var(--money-delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-money-float {
+    animation: none;
+  }
+}
+
+/* Mobile bottom tab bar (UserSidebarLayout, below lg) — sits inside the safe area on
+   notched phones (home-indicator gesture bar on iOS) instead of under it. */
+.mobile-tab-bar {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* BackToTop's own bottom offset (--lift, from the toast stack) plus, only below lg
+   where the tab bar exists, its height + safe area — keeps the button clear of both
+   without the toast-stack math (JS-computed) needing to know about the tab bar. */
+.back-to-top {
+  bottom: calc(1.5rem + var(--lift, 0px));
+}
+@media (max-width: 63.999rem) {
+  .back-to-top {
+    bottom: calc(1.5rem + var(--lift, 0px) + 68px + env(safe-area-inset-bottom, 0px));
+  }
+}
