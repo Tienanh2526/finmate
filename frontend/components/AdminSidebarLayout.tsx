@@ -44,9 +44,9 @@ export default function AdminSidebarLayout({ adminRole, logout, children }: Prop
       <aside className={`w-64 lg:w-60 flex flex-col flex-shrink-0 fixed inset-y-0 left-0 z-50 transform transition-transform duration-200 lg:static lg:translate-x-0 ${mobileOpen ? 'translate-x-0' : '-translate-x-full'}`} style={{ background: '#1e293b' }}>
         <div className="p-5 border-b flex items-center justify-between" style={{ borderColor: '#334155' }}>
           <div className="flex items-center gap-2.5 min-w-0">
-            <img src="/logo.png" alt="Vunli" className="w-8 h-8 rounded-lg object-cover flex-shrink-0" />
+            <img src="/logo.png" alt="Finmate" className="w-8 h-8 rounded-lg object-cover flex-shrink-0" />
             <div className="min-w-0">
-              <span className="font-bold text-base text-white truncate block">Vunli</span>
+              <span className="font-bold text-base text-white truncate block">Finmate</span>
               <div className="text-xs truncate" style={{ color: '#64748b' }}>Bảng điều khiển Admin</div>
             </div>
           </div>
@@ -89,7 +89,7 @@ export default function AdminSidebarLayout({ adminRole, logout, children }: Prop
             </button>
             <div className="min-w-0">
               <h2 className="font-semibold text-slate-900 truncate">Quản trị hệ thống</h2>
-              <p className="text-xs text-slate-400 mt-0.5 hidden sm:block">Vunli Admin Portal</p>
+              <p className="text-xs text-slate-400 mt-0.5 hidden sm:block">Finmate Admin Portal</p>
             </div>
           </div>
           <div className="flex items-center gap-3 flex-shrink-0">

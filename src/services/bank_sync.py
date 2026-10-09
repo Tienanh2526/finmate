@@ -1,7 +1,7 @@
 """Turns one incoming SePay webhook transaction into a real Transaction row.
 
 Owns the three pieces that make bank sync safe to run unattended (no HITL — see
-src/api/sepay.py for why): matching the webhook to the right Vunli user without
+src/api/sepay.py for why): matching the webhook to the right Finmate user without
 ever guessing, refusing to insert the same provider transaction twice, and keeping
 `BankAccount.current_balance` truthful (real when SePay/the bank actually reports
 one, explicitly `estimated` otherwise — never a bare 0 passed off as real).

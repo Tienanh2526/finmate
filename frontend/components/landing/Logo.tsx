@@ -18,12 +18,12 @@ export function Logo({ size = 40, withWordmark = true, wordmarkClassName = "" }:
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/logo.png"
-          alt="Vunli"
+          alt="Finmate"
           className="h-full w-full scale-[1.16] object-cover"
         />
       </div>
       {withWordmark && (
-        <span className={`font-landing-heading font-bold ${wordmarkClassName}`}>Vunli</span>
+        <span className={`font-landing-heading font-bold ${wordmarkClassName}`}>Finmate</span>
       )}
     </div>
   );

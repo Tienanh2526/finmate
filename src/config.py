@@ -89,7 +89,7 @@ class Settings(BaseSettings):
     # populate os.environ the way a real process env var (e.g. on Railway) would.
     langchain_tracing_v2: bool = False
     langchain_api_key: str = ""
-    langchain_project: str = "vunli-agent"
+    langchain_project: str = "finmate-agent"
 
     # Database — PostgreSQL everywhere (see docker-compose.yml's postgres service).
     # SQLite is still supported (async driver swap is just this URL, e.g.
@@ -173,7 +173,7 @@ class Settings(BaseSettings):
     # SePay bank-sync integration (src/api/sepay.py webhook, src/api/bank_accounts.py).
     # One SePay merchant account backs the whole app — SEPAY_API_TOKEN calls SePay's
     # own API (GET /v2/bank-accounts) to list bank accounts already linked there, which
-    # the user then picks from to link in Vunli. SEPAY_MODE is informational only
+    # the user then picks from to link in Finmate. SEPAY_MODE is informational only
     # (surfaced in the UI as "Test Mode"); SePay's sandbox/live behavior is controlled
     # on their own dashboard, not by this app.
     sepay_api_base_url: str = "https://userapi.sepay.vn"

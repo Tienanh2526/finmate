@@ -261,7 +261,7 @@ class BankAccount(Base):
     One SePay merchant account (SEPAY_API_TOKEN) backs the whole app;
     `sepay_bank_account_id` is the id SePay assigns that bank account (from
     GET /v2/bank-accounts), used to route an incoming webhook to the right
-    Vunli user. `account_number_hash` is an HMAC of the full account number
+    Finmate user. `account_number_hash` is an HMAC of the full account number
     (never stored in the clear) used as a fallback matcher when a webhook's
     `accountNumber` needs to be looked up directly. `current_balance` is the
     balance SePay/the bank reported for THIS account — independent of the
@@ -298,7 +298,7 @@ class CashAccount(Base):
     user wants to track that isn't a real linked bank account. Unlike BankAccount
     there's no external provider to sync a real balance from, so `opening_balance`
     (a one-time correction for money the user already had before tracking it in
-    Vunli) plus the sum of this account's own transactions IS the balance — see
+    Finmate) plus the sum of this account's own transactions IS the balance — see
     get_wallet_balance/get_cash_balance in src/services/wallet.py. Created lazily
     on first use (get_or_create_cash_account), same as bankhub_company_xid above,
     rather than backfilled for every user at migration time. At most one per user

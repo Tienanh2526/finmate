@@ -43,7 +43,7 @@ function QuotaCard({ subscription }: { subscription: Subscription }) {
         {tier === 'free' && subscription.chat_used_today !== null && subscription.chat_limit_today !== null && (
           <QuotaMeter
             label="Tin nhắn AI hôm nay" used={subscription.chat_used_today} limit={subscription.chat_limit_today}
-            note="Qua hạn mức, Vunli tự chuyển sang model dự phòng — vẫn trả lời được, chỉ chậm/đơn giản hơn, không bị chặn hẳn."
+            note="Qua hạn mức, Finmate tự chuyển sang model dự phòng — vẫn trả lời được, chỉ chậm/đơn giản hơn, không bị chặn hẳn."
           />
         )}
         {tier !== 'free' && subscription.chat_used_this_month !== null && subscription.chat_limit_this_month !== null && (
@@ -145,7 +145,7 @@ export default function Usage() {
     <div className="p-6 space-y-5">
       <div>
         <h2 className="text-xl font-semibold text-slate-900">Mức sử dụng AI</h2>
-        <p className="text-sm text-slate-500 mt-0.5">Theo dõi số lượt gọi và chi phí ước tính của Vunli AI cho tài khoản của bạn — model đang dùng: <span className="font-mono text-slate-700">{usage.model_name}</span></p>
+        <p className="text-sm text-slate-500 mt-0.5">Theo dõi số lượt gọi và chi phí ước tính của Finmate AI cho tài khoản của bạn — model đang dùng: <span className="font-mono text-slate-700">{usage.model_name}</span></p>
         <p className="text-xs text-slate-400 mt-1">Mỗi lượt gọi có một phần token cố định (system prompt + danh sách công cụ) không đổi giữa các lượt, nên được nhà cung cấp tự động đọc từ cache và tính phí rẻ hơn — xem tỉ lệ ở thẻ &quot;Token đọc từ cache&quot; bên dưới.</p>
       </div>
 

@@ -69,7 +69,7 @@ export default function AdminDashboard() {
     <div className="p-6 space-y-5">
       <div>
         <h2 className="text-xl font-semibold text-slate-900">Tổng quan hệ thống</h2>
-        <p className="text-sm text-slate-500 mt-0.5">Giám sát hoạt động Vunli • Model: {stats.ai_model_name}</p>
+        <p className="text-sm text-slate-500 mt-0.5">Giám sát hoạt động Finmate • Model: {stats.ai_model_name}</p>
       </div>
 
       {error && (

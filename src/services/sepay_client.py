@@ -1,5 +1,5 @@
 """Thin wrapper around SePay's own REST API (distinct from the webhook they send
-us — this is Vunli calling SePay). Used only by the "link a bank account" flow
+us — this is Finmate calling SePay). Used only by the "link a bank account" flow
 (src/api/bank_accounts.py): one SEPAY_API_TOKEN, issued from my.sepay.vn -> API
 Access, backs the whole app and lists whatever bank accounts have already been
 added to that one SePay merchant account."""

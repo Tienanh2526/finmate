@@ -56,8 +56,8 @@ export default function ForgotPasswordPage() {
     <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-emerald-50 via-white to-sky-50 px-5 py-10">
       <div className="w-full max-w-[500px]">
         <button type="button" onClick={() => router.push('/login')} className="mx-auto mb-8 flex items-center gap-3 text-slate-950">
-          <img src="/logo.png" alt="Vunli" className="h-11 w-11 rounded-xl object-cover" />
-          <span className="text-2xl font-bold">Vunli</span>
+          <img src="/logo.png" alt="Finmate" className="h-11 w-11 rounded-xl object-cover" />
+          <span className="text-2xl font-bold">Finmate</span>
         </button>
 
         <section className="rounded-3xl border border-slate-100 bg-white p-7 shadow-lg shadow-slate-200/50 sm:p-10">
@@ -65,7 +65,7 @@ export default function ForgotPasswordPage() {
             <div className="text-center">
               <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-3xl text-emerald-600">✓</div>
               <h1 className="mt-5 text-2xl font-bold text-slate-950">Đổi mật khẩu thành công</h1>
-              <p className="mt-2 text-sm leading-6 text-slate-500">Bạn có thể sử dụng mật khẩu mới để đăng nhập vào Vunli.</p>
+              <p className="mt-2 text-sm leading-6 text-slate-500">Bạn có thể sử dụng mật khẩu mới để đăng nhập vào Finmate.</p>
               <button type="button" onClick={() => router.push('/login')} className="mt-7 w-full rounded-xl bg-emerald-600 py-3 font-semibold text-white hover:bg-emerald-700">Quay lại đăng nhập</button>
             </div>
           ) : (

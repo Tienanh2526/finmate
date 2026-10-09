@@ -138,7 +138,7 @@ function monthsBetween(from: Date, to: Date): number {
 export interface PaydayEstimate {
   date: string; // "YYYY-MM-DD"
   daysUntil: number;
-  /** 'declared' = the user told Vunli directly (Settings, or asked the agent) —
+  /** 'declared' = the user told Finmate directly (Settings, or asked the agent) —
    * always trusted over detection. 'recurring' = a confirmed recurring income pattern
    * (real signal, but only fires after a CSV import). 'estimated' = fallback from the
    * typical day-of-month of past income transactions. */

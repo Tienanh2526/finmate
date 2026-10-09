@@ -20,7 +20,7 @@ async def get_or_create_cash_account(db: AsyncSession, user_id: int) -> CashAcco
 
 async def get_cash_balance(db: AsyncSession, user_id: int, cash_account: CashAccount | None = None) -> int:
     """opening_balance (a one-time correction for cash the user already had before
-    tracking it in Vunli) plus every settled transaction explicitly tagged as cash.
+    tracking it in Finmate) plus every settled transaction explicitly tagged as cash.
 
     Deliberately does NOT exclude internal transfers the way spending/income reports do
     (see analytics.py's _REAL_MONEY_FILTERS) — a transfer really does move money into or
@@ -67,7 +67,7 @@ async def get_wallet_balance(db: AsyncSession, user_id: int) -> int:
     sync. `Transaction.amount` is already signed (positive = thu, negative = chi), so
     the balance is the transaction sum plus the cash account's opening_balance — a
     one-time correction for money the user already had before their first transaction
-    in Vunli (otherwise importing e.g. one month of a bank statement would compute a
+    in Finmate (otherwise importing e.g. one month of a bank statement would compute a
     balance that's just that month's net flow, not the real account balance). Same
     "compute live, never store a derived number" principle the app already uses for
     `budget.spent`.

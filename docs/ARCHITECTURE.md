@@ -1,8 +1,8 @@
-# Architecture Document — Vunli
+# Architecture Document — Finmate
 
 ## System Overview
 
-Vunli is a 3-tier web app: a Next.js frontend, a FastAPI backend that hosts a LangGraph ReAct agent, and a SQLite/PostgreSQL database plus a ChromaDB vector store for RAG. Every real financial-ledger write the agent can trigger (a transaction, a savings goal) goes through a Human-in-the-Loop (HITL) proposal the user must approve in the chat UI — the one deliberate exception is budgets, which apply immediately since a budget is just a tracked limit, not a money movement (see "HITL by design" under Security below). Every aggregate financial number the agent states is computed by SQL/Python, never estimated by the LLM.
+Finmate is a 3-tier web app: a Next.js frontend, a FastAPI backend that hosts a LangGraph ReAct agent, and a SQLite/PostgreSQL database plus a ChromaDB vector store for RAG. Every real financial-ledger write the agent can trigger (a transaction, a savings goal) goes through a Human-in-the-Loop (HITL) proposal the user must approve in the chat UI — the one deliberate exception is budgets, which apply immediately since a budget is just a tracked limit, not a money movement (see "HITL by design" under Security below). Every aggregate financial number the agent states is computed by SQL/Python, never estimated by the LLM.
 
 ## Architecture Diagram
 
@@ -296,8 +296,8 @@ erDiagram
 | `agent_logs` | One row per agent invocation — model, token split, real USD cost, latency, correlation id for cross-referencing server logs. | `user_id` SET NULL (log survives account deletion) |
 | `agent_tool_calls` | One row per individual tool call *within* an agent turn (an `agent_log` can have several) — real per-tool latency/success captured via a LangChain callback, not inferred from text. | FK to `agent_logs`, CASCADE |
 | `rag_query_logs` | One row per `search_knowledge`/`research_web` call — real query text, result count, and cited titles. Exists because both tools fail soft (a zero-result call still registers as a *successful* `agent_tool_calls` row), so this is the only record of retrieval effectiveness: which real queries came up empty and which docs actually get cited. Powers the admin "Giám sát AI" RAG section. | FK to `agent_logs`, CASCADE |
-| `bank_accounts` | A linked bank account via SePay's Open Banking connection — one webhook payload can't self-identify its Vunli user, so this table's `sepay_bank_account_id`/`account_number_hash` route an incoming webhook to the right account. `current_balance` is independent of the app-wide wallet balance, which stays computed live from `transactions`. | FK to `users`, CASCADE; unique `(provider, sepay_bank_account_id)` |
-| `cash_accounts` | The user's manually-tracked cash pocket — no external provider to sync a real balance from, unlike `bank_accounts`. `opening_balance` is a one-time, user-declared correction for cash they already had before their first transaction in Vunli (see note below the table). Created lazily on first `GET /wallet` (`get_or_create_cash_account`), not backfilled for existing users at migration time — same pattern as `users.bankhub_company_xid`. At most one per user for now; no multiple manual pockets yet. | FK to `users`, CASCADE; unique `user_id` |
+| `bank_accounts` | A linked bank account via SePay's Open Banking connection — one webhook payload can't self-identify its Finmate user, so this table's `sepay_bank_account_id`/`account_number_hash` route an incoming webhook to the right account. `current_balance` is independent of the app-wide wallet balance, which stays computed live from `transactions`. | FK to `users`, CASCADE; unique `(provider, sepay_bank_account_id)` |
+| `cash_accounts` | The user's manually-tracked cash pocket — no external provider to sync a real balance from, unlike `bank_accounts`. `opening_balance` is a one-time, user-declared correction for cash they already had before their first transaction in Finmate (see note below the table). Created lazily on first `GET /wallet` (`get_or_create_cash_account`), not backfilled for existing users at migration time — same pattern as `users.bankhub_company_xid`. At most one per user for now; no multiple manual pockets yet. | FK to `users`, CASCADE; unique `user_id` |
 | `user_memories` | Durable qualitative facts about a user the agent has remembered across conversations (written by `remember_preference`), beyond the ~20-message replay window — never a financial number, those are always recomputed from real transaction data. Rolling cap of 50/user, oldest evicted first. User can view/delete their own via Settings. | FK to `users`, CASCADE |
 | `audit_logs` | Every state-changing action, HITL or direct. `action_payload` (JSON) holds the exact write to apply — this is what makes a `propose_*` tool "propose, don't write": the row exists with `approval=pending` and nothing else happens until `/proposals/{id}/approve` reads this payload and applies it for real. | `user_id` SET NULL (audit trail survives account deletion) |
 | `notifications` | Write-triggered nudges (budget crossed 90%/100%, goal milestone, spending-pattern/payday/impulse-purchase alerts) — created immediately by the triggering write, not on a schedule. | FK to `users`, CASCADE |
@@ -358,8 +358,8 @@ Chroma's vector index (`data/chroma/`) is a bind-mounted directory, not a separa
 
 ```mermaid
 graph LR
-    User([Internet]) -->|HTTPS| FE[vunli-frontend<br/>Next.js standalone<br/>*.onrender.com]
-    FE -->|proxy /api/*, INTERNAL_API_URL| BE[vunli-backend<br/>FastAPI + agent<br/>*.onrender.com]
+    User([Internet]) -->|HTTPS| FE[finmate-frontend<br/>Next.js standalone<br/>*.onrender.com]
+    FE -->|proxy /api/*, INTERNAL_API_URL| BE[finmate-backend<br/>FastAPI + agent<br/>*.onrender.com]
     BE -->|TLS, asyncpg| PG[(Neon Postgres)]
     BE -.->|chat + web search| OpenAI[(OpenAI API)]
     BE -.->|embeddings only| Gemini[(Gemini API)]

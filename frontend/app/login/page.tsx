@@ -33,7 +33,7 @@ const features = [
     ),
   },
   {
-    title: "Vunli AI",
+    title: "Finmate AI",
     description: "Trợ lý tài chính 24/7",
     visual: (
       <div className="flex h-[22px] items-center gap-1.5" aria-hidden="true">
@@ -179,8 +179,8 @@ function MoneyFloaters() {
 function Logo() {
   return (
     <div className="flex items-center gap-3">
-      <img src="/logo.png" alt="Vunli" className="h-12 w-12 rounded-xl object-cover" />
-      <span className="text-2xl font-bold">Vunli</span>
+      <img src="/logo.png" alt="Finmate" className="h-12 w-12 rounded-xl object-cover" />
+      <span className="text-2xl font-bold">Finmate</span>
     </div>
   );
 }
@@ -268,7 +268,7 @@ export default function LoginPage() {
               Hiểu dòng tiền.<br />Làm chủ tài chính.
               </h1>
               <p className="text-lg leading-8 text-white/90">
-              Vunli tự động phân loại giao dịch, theo dõi ngân sách và giúp bạn đưa ra quyết định tài chính tốt hơn.
+              Finmate tự động phân loại giao dịch, theo dõi ngân sách và giúp bạn đưa ra quyết định tài chính tốt hơn.
               </p>
             </div>
 
@@ -292,7 +292,7 @@ export default function LoginPage() {
             </div>
           </div>
 
-          <p className="text-sm text-white/80">© 2026 Vunli. Bảo lưu mọi quyền.</p>
+          <p className="text-sm text-white/80">© 2026 Finmate. Bảo lưu mọi quyền.</p>
         </div>
       </section>
 

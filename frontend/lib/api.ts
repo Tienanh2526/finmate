@@ -448,7 +448,7 @@ export async function deleteCategory(id: number): Promise<void> {
   return request(`/api/v1/categories/${id}`, { method: 'DELETE' });
 }
 
-// ---- Memory (things Vunli AI has remembered about you) ----
+// ---- Memory (things Finmate AI has remembered about you) ----
 
 export interface UserMemory {
   id: number;

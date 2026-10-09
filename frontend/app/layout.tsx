@@ -3,17 +3,17 @@ import { AuthProvider } from '@/lib/auth-context';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Vunli',
+  title: 'Finmate',
   description: 'Trợ lý tài chính cá nhân thông minh',
   icons: { icon: '/logo.png', apple: '/logo.png' },
   openGraph: {
-    title: 'Vunli AI',
+    title: 'Finmate AI',
     description: 'Quản lý chi tiêu thông minh hơn',
-    images: [{ url: '/ogimage.png', width: 1730, height: 909, alt: 'Vunli AI' }],
+    images: [{ url: '/ogimage.png', width: 1730, height: 909, alt: 'Finmate AI' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Vunli AI',
+    title: 'Finmate AI',
     description: 'Quản lý chi tiêu thông minh hơn',
     images: ['/ogimage.png'],
   },

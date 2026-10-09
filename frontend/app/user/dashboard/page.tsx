@@ -11,7 +11,7 @@ import {
   type Insight, buildInsights, computeCashFlow, computeSafeToSpend, estimateNextPayday,
   groupByMonth, groupExpensesByCategory, monthShortLabel,
 } from '@/lib/analytics';
-import { askVunliAi } from '@/lib/chatHandoff';
+import { askFinmateAi } from '@/lib/chatHandoff';
 
 const fmt = (n: number) => (n < 0 ? '-' : '') + Math.abs(n).toLocaleString('vi-VN') + 'đ';
 const monthLabel = (ym: string) => {
@@ -286,7 +286,7 @@ export default function Dashboard() {
               <p className="text-rhythm-200 text-[13px] font-medium flex items-center gap-1.5"><CalendarIcon /> Nhịp tài chính hôm nay</p>
               <p className="mt-2 text-2xl sm:text-[28px] font-bold tracking-tight text-balance">Chưa đủ dữ liệu thu nhập để dự đoán kỳ lương</p>
               <p className="mt-2 text-white/70 text-[14px] leading-relaxed max-w-xl">
-                Cho Vunli biết ngày nhận lương ở Cài đặt (hoặc nhắn trong chat, ví dụ &quot;lương tôi vào ngày 25 hàng tháng&quot;) để bắt đầu ngay — hoặc ghi nhận thêm ít nhất 2 khoản thu để Vunli tự ước tính.
+                Cho Finmate biết ngày nhận lương ở Cài đặt (hoặc nhắn trong chat, ví dụ &quot;lương tôi vào ngày 25 hàng tháng&quot;) để bắt đầu ngay — hoặc ghi nhận thêm ít nhất 2 khoản thu để Finmate tự ước tính.
               </p>
             </>
           )}
@@ -299,7 +299,7 @@ export default function Dashboard() {
             )}
             <button onClick={() => router.push('/user/ai-chat')}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-md text-white/80 text-[12.5px] hover:bg-white/[0.16] hover:text-white transition-colors">
-              <ChatIcon /> Hỏi Vunli AI vì sao
+              <ChatIcon /> Hỏi Finmate AI vì sao
             </button>
             {safeToSpend && (
               <button onClick={() => setShowBreakdown(v => !v)}
@@ -311,7 +311,7 @@ export default function Dashboard() {
 
           {safeToSpend && showBreakdown && (
             <div className="mt-4 max-w-[420px] rounded-2xl bg-white/[0.08] border border-white/15 p-5">
-              <p className="text-[11.5px] font-semibold text-rhythm-200 uppercase tracking-wide mb-3">Cách Vunli tính ra con số này</p>
+              <p className="text-[11.5px] font-semibold text-rhythm-200 uppercase tracking-wide mb-3">Cách Finmate tính ra con số này</p>
               <div className="flex items-center justify-between py-1.5 text-[13.5px]">
                 <span className="text-white/70">Thu nhập {monthLabel(period).toLowerCase()}</span>
                 <span className="font-semibold">{fmt(cashFlow.income)}</span>
@@ -385,9 +385,9 @@ export default function Dashboard() {
                 <p className="text-[11.5px] text-slate-500 mt-1 leading-relaxed">{insight.evidence}</p>
                 <div className="mt-2.5 flex items-center gap-2 flex-wrap">
                   <button
-                    onClick={() => askVunliAi(router, `${insight.message} (${insight.evidence}). Tôi nên làm gì?`)}
+                    onClick={() => askFinmateAi(router, `${insight.message} (${insight.evidence}). Tôi nên làm gì?`)}
                     className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11.5px] font-semibold text-white bg-gradient-to-r from-emerald-500 to-emerald-600 shadow-sm shadow-emerald-500/30 hover:shadow-md hover:shadow-emerald-500/40 hover:from-emerald-500 hover:to-emerald-700 transition-all">
-                    <ChatIcon /> Hỏi Vunli AI
+                    <ChatIcon /> Hỏi Finmate AI
                   </button>
                   <button onClick={() => router.push(insight.action.href)}
                     className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-rhythm-900 hover:underline">

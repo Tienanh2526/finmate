@@ -2,7 +2,7 @@ const faqs = [
   {
     question: "Dữ liệu ngân hàng của tôi có an toàn không?",
     answer:
-      "Có. Toàn bộ thông tin đăng nhập và giao dịch được mã hoá, xác thực bằng JWT, và Vunli không lưu trữ mật khẩu ngân hàng của bạn.",
+      "Có. Toàn bộ thông tin đăng nhập và giao dịch được mã hoá, xác thực bằng JWT, và Finmate không lưu trữ mật khẩu ngân hàng của bạn.",
   },
   {
     question: "AI có thể tự ý chuyển tiền hoặc sửa giao dịch của tôi không?",
@@ -10,7 +10,7 @@ const faqs = [
       "Không. AI chỉ đưa ra đề xuất — mọi thay đổi đều cần bạn xem và duyệt trước khi được ghi vào hệ thống.",
   },
   {
-    question: "Vunli có miễn phí không?",
+    question: "Finmate có miễn phí không?",
     answer:
       "Có gói miễn phí với đầy đủ tính năng cơ bản. Gói nâng cao (nếu có) sẽ có giá [GIÁ GÓI NÂNG CAO].",
   },

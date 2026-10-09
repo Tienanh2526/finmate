@@ -1,4 +1,4 @@
-# Tài liệu Business Analysis – Dự án Vunli (AI Agent hỗ trợ quản lý tài chính cá nhân)
+# Tài liệu Business Analysis – Dự án Finmate (AI Agent hỗ trợ quản lý tài chính cá nhân)
 
 | Thông tin | Nội dung |
 |---|---|
@@ -58,7 +58,7 @@
 
 ### 1.1 Tên và mục tiêu dự án
 
-**Vunli – AI Agent hỗ trợ quản lý tài chính cá nhân.** Mục tiêu: xây dựng một web app quản lý thu/chi cá nhân có AI Agent trò chuyện tích hợp, giúp người dùng tự động phân loại giao dịch, theo dõi ngân sách, nhận cảnh báo chi tiêu, và được tư vấn tiết kiệm bằng ngôn ngữ tự nhiên — với 2 ràng buộc xuyên suốt: (1) mọi số liệu tài chính hiển thị phải do backend tính (SQL/code), AI không được tự bịa số; (2) mọi hành động do AI đề xuất làm thay đổi dữ liệu phải được chính người dùng xác nhận trước khi áp dụng (HITL).
+**Finmate – AI Agent hỗ trợ quản lý tài chính cá nhân.** Mục tiêu: xây dựng một web app quản lý thu/chi cá nhân có AI Agent trò chuyện tích hợp, giúp người dùng tự động phân loại giao dịch, theo dõi ngân sách, nhận cảnh báo chi tiêu, và được tư vấn tiết kiệm bằng ngôn ngữ tự nhiên — với 2 ràng buộc xuyên suốt: (1) mọi số liệu tài chính hiển thị phải do backend tính (SQL/code), AI không được tự bịa số; (2) mọi hành động do AI đề xuất làm thay đổi dữ liệu phải được chính người dùng xác nhận trước khi áp dụng (HITL).
 
 ### 1.2 Vấn đề cần giải quyết
 
@@ -176,7 +176,7 @@ Các mục dưới đây đã được code nhưng nằm ngoài 11 chức năng 
 | FR-09 | Dashboard chi tiêu theo tuần/tháng/danh mục | User | Người dùng xem tổng quan thu/chi theo tuần hoặc tháng và theo danh mục dưới dạng biểu đồ; số liệu do backend tổng hợp từ dữ liệu giao dịch thật. | Bắt buộc (Must) | FR-04 | **Đã triển khai** |
 | FR-10 | Thiết lập ngân sách theo danh mục | User | Người dùng đặt hạn mức chi tiêu cho từng danh mục theo kỳ (tháng); hệ thống lưu và dùng làm cơ sở tính % đã sử dụng. | Bắt buộc (Must) | FR-04 | **Đã triển khai** |
 | FR-11 | Cảnh báo vượt/sắp vượt ngân sách | Hệ thống backend | Sau mỗi giao dịch chi tiêu, hệ thống tính lại % ngân sách đã dùng theo danh mục; nếu đạt/vượt ngưỡng cấu hình, tạo thông báo cho người dùng. | Bắt buộc (Must) | FR-10 | **Đã triển khai** |
-| FR-12 | Chat với Vunli AI bằng ngôn ngữ tự nhiên | User, AI Agent | Người dùng đặt câu hỏi tiếng Việt tự nhiên về tài chính của mình; AI Agent trả lời dựa trên số liệu do backend tính, không tự bịa số liệu. | Bắt buộc (Must) | FR-04, FR-09 | **Đã triển khai** |
+| FR-12 | Chat với Finmate AI bằng ngôn ngữ tự nhiên | User, AI Agent | Người dùng đặt câu hỏi tiếng Việt tự nhiên về tài chính của mình; AI Agent trả lời dựa trên số liệu do backend tính, không tự bịa số liệu. | Bắt buộc (Must) | FR-04, FR-09 | **Đã triển khai** |
 | FR-13 | AI phân tích chi tiêu & đề xuất tiết kiệm | AI Agent | Trong hội thoại, AI Agent phân tích xu hướng chi tiêu (dựa trên số liệu backend cung cấp), giải thích nguyên nhân tăng/giảm và đề xuất cách tiết kiệm phù hợp. | Bắt buộc (Must) | FR-12 | **Đã triển khai** |
 | FR-14 | Xác nhận đề xuất của AI (tạo/sửa/xoá dữ liệu) | User, AI Agent | Khi AI Agent muốn tạo/sửa/xoá dữ liệu, hệ thống chỉ tạo đề xuất chờ duyệt; người dùng xem chi tiết thay đổi và bấm Xác nhận/Huỷ trước khi dữ liệu thật sự thay đổi. | Bắt buộc (Must) | FR-13 | **Đã triển khai, có test tự động** |
 
@@ -459,7 +459,7 @@ Mã lỗi thật: `401` (chưa đăng nhập/hết hạn — `src/services/auth.
 
 **1. Mã chức năng:** FR-01 · **2. Tên chức năng:** Đăng ký tài khoản bằng Email
 
-**3. Mục tiêu:** Cho phép Guest tạo tài khoản mới bằng email để bắt đầu sử dụng Vunli.
+**3. Mục tiêu:** Cho phép Guest tạo tài khoản mới bằng email để bắt đầu sử dụng Finmate.
 
 **4. Actor:** Guest.
 
@@ -500,7 +500,7 @@ Mã lỗi thật: `401` (chưa đăng nhập/hết hạn — `src/services/auth.
 
 **15. Dữ liệu đầu ra:** `AuthUserOut{id, full_name, email, phone, avatar_url, auth_provider, role}` (không bao giờ trả `password_hash`).
 
-**16. Thông báo:** Thành công — "Đăng ký thành công, chào mừng bạn đến với Vunli!"; lỗi email trùng — "Email đã được sử dụng."; lỗi OTP sai — "Mã OTP không đúng."; hết hạn — "Mã OTP đã hết hạn, vui lòng yêu cầu mã mới."
+**16. Thông báo:** Thành công — "Đăng ký thành công, chào mừng bạn đến với Finmate!"; lỗi email trùng — "Email đã được sử dụng."; lỗi OTP sai — "Mã OTP không đúng."; hết hạn — "Mã OTP đã hết hạn, vui lòng yêu cầu mã mới."
 
 **17. Acceptance Criteria:**
 - AC-01-01: Given email chưa tồn tại, When Guest đăng ký với email/mật khẩu hợp lệ và xác minh đúng OTP, Then tài khoản được tạo với `role=user`, `email_verified=True`, và Guest được đăng nhập ngay.
@@ -594,7 +594,7 @@ Mã lỗi thật: `401` (chưa đăng nhập/hết hạn — `src/services/auth.
 
 **4. Actor:** Guest.
 
-**5. User Story:** US-03 — "Là người dùng mới hoặc đã có tài khoản Google, tôi muốn đăng nhập bằng Google chỉ với 1 lần bấm, để không phải nhớ thêm mật khẩu riêng cho Vunli."
+**5. User Story:** US-03 — "Là người dùng mới hoặc đã có tài khoản Google, tôi muốn đăng nhập bằng Google chỉ với 1 lần bấm, để không phải nhớ thêm mật khẩu riêng cho Finmate."
 
 **6. Trigger:** Guest bấm nút "Đăng nhập bằng Google", chọn tài khoản, trình duyệt trả về `credential` (Google ID token).
 
@@ -1080,15 +1080,15 @@ Cơ chế tương tự áp dụng cho mục tiêu tiết kiệm (`evaluate_goal_
 
 ---
 
-### FR-12 — Chat với Vunli AI bằng ngôn ngữ tự nhiên
+### FR-12 — Chat với Finmate AI bằng ngôn ngữ tự nhiên
 
-**1. Mã chức năng:** FR-12 · **2. Tên chức năng:** Chat với Vunli AI bằng ngôn ngữ tự nhiên
+**1. Mã chức năng:** FR-12 · **2. Tên chức năng:** Chat với Finmate AI bằng ngôn ngữ tự nhiên
 
 **3. Mục tiêu:** Cho người dùng một kênh hỏi-đáp tự nhiên về tình hình tài chính của họ, thay vì phải tự vào từng trang riêng lẻ để tra cứu.
 
 **4. Actor:** User, AI Agent.
 
-**5. User Story:** US-12 — "Là người dùng, tôi muốn hỏi Vunli AI bằng tiếng Việt tự nhiên về chi tiêu/ngân sách/mục tiêu của mình, để nhận được câu trả lời nhanh mà không cần tự lọc dữ liệu."
+**5. User Story:** US-12 — "Là người dùng, tôi muốn hỏi Finmate AI bằng tiếng Việt tự nhiên về chi tiêu/ngân sách/mục tiêu của mình, để nhận được câu trả lời nhanh mà không cần tự lọc dữ liệu."
 
 **6. Trigger:** Người dùng gõ tin nhắn vào khung chat, bấm gửi.
 
@@ -1176,7 +1176,7 @@ Cơ chế tương tự áp dụng cho mục tiêu tiết kiệm (`evaluate_goal_
 
 **11. Luồng ngoại lệ:**
 - Không đủ dữ liệu lịch sử cho dự báo/xu hướng → công cụ trả "chưa đủ dữ liệu", agent bắt buộc truyền đạt nguyên văn, **không tự ước lượng thay** — đáp ứng trực tiếp yêu cầu "cảnh báo khi dữ liệu không đủ kết luận thay vì suy đoán" của đề bài gốc.
-- Câu hỏi đụng tới tư vấn đầu tư cá nhân hoá → agent từ chối, nêu rõ "Vunli AI chỉ hỗ trợ quản lý chi tiêu cá nhân, không đưa ra tư vấn đầu tư".
+- Câu hỏi đụng tới tư vấn đầu tư cá nhân hoá → agent từ chối, nêu rõ "Finmate AI chỉ hỗ trợ quản lý chi tiêu cá nhân, không đưa ra tư vấn đầu tư".
 - Tra cứu web không đủ bằng chứng đáng tin → được gọi lại 1 lần với câu hỏi cụ thể hơn; vẫn không có trích dẫn thì phải nói rõ không đủ nguồn.
 
 **12. Business Rules:**

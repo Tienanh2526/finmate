@@ -33,8 +33,8 @@ def _send_email_sync(destination: str, code: str) -> None:
     settings = get_settings()
     send_email_sync(
         destination,
-        "Mã xác minh Vunli",
-        f"Mã OTP Vunli của bạn là {code}. Mã có hiệu lực trong {settings.otp_expire_minutes} phút.",
+        "Mã xác minh Finmate",
+        f"Mã OTP Finmate của bạn là {code}. Mã có hiệu lực trong {settings.otp_expire_minutes} phút.",
     )
 
 

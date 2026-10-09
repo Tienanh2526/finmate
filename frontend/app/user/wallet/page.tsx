@@ -57,7 +57,7 @@ function LinkBankAccountModal({ onClose, onLinked }: { onClose: () => void; onLi
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
       <div className="bg-white rounded-2xl w-full max-w-sm border border-slate-100 shadow-xl p-6">
         <h3 className="font-semibold text-lg text-slate-900 mb-1">Liên kết tài khoản ngân hàng</h3>
-        <p className="text-xs text-slate-400 mb-4">Nhập số tài khoản đã thêm vào SePay (my.sepay.vn) để tra cứu và đồng bộ giao dịch tự động vào Vunli.</p>
+        <p className="text-xs text-slate-400 mb-4">Nhập số tài khoản đã thêm vào SePay (my.sepay.vn) để tra cứu và đồng bộ giao dịch tự động vào Finmate.</p>
         {error && <p className="text-red-500 text-xs mb-3">{error}</p>}
 
         <div className="flex gap-2">
@@ -219,7 +219,7 @@ export default function WalletPage() {
           {wallet && wallet.cash.opening_balance === 0 && wallet.balance !== 0 && (
             <p className="text-[11px] text-amber-600 mt-1.5 flex items-center gap-1">
               <AlertTriangle className="w-3 h-3 flex-shrink-0" />
-              Số dư này có thể chưa chính xác nếu bạn từng có tiền trước khi dùng Vunli —{' '}
+              Số dư này có thể chưa chính xác nếu bạn từng có tiền trước khi dùng Finmate —{' '}
               <button
                 onClick={() => { setOpeningBalanceInput(String(wallet.cash.opening_balance)); setEditingCash(true); }}
                 className="underline font-semibold hover:text-amber-700"
@@ -246,7 +246,7 @@ export default function WalletPage() {
           )}
         </div>
         <p className="text-xs text-slate-400 mb-4">
-          Tiền mặt bạn có sẵn trước khi dùng Vunli — khai báo 1 lần để số dư ở đây khớp với thực tế, không chỉ tính từ giao dịch nhập sau này.
+          Tiền mặt bạn có sẵn trước khi dùng Finmate — khai báo 1 lần để số dư ở đây khớp với thực tế, không chỉ tính từ giao dịch nhập sau này.
         </p>
 
         {!editingCash ? (
@@ -287,7 +287,7 @@ export default function WalletPage() {
           </button>
         </div>
         <p className="text-xs text-slate-400 mb-4">
-          Liên kết qua SePay (dữ liệu thật) để giao dịch chuyển khoản của bạn tự động ghi nhận vào Vunli, không cần nhập tay. Nhãn &quot;SePay&quot; sẽ hiện trên các giao dịch được đồng bộ.
+          Liên kết qua SePay (dữ liệu thật) để giao dịch chuyển khoản của bạn tự động ghi nhận vào Finmate, không cần nhập tay. Nhãn &quot;SePay&quot; sẽ hiện trên các giao dịch được đồng bộ.
         </p>
         {bankAccounts.length === 0 ? (
           <div className="text-center py-6 border border-dashed border-slate-200 rounded-xl">

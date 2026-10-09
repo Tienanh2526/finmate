@@ -101,7 +101,7 @@ function AiAvatar({ className }: { className?: string }) {
   return (
     <div className={`rounded-xl bg-emerald-50 flex items-center justify-center flex-shrink-0 ${className ?? ''}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/vunli.png" alt="Vunli AI" className="w-[78%] h-[78%] object-contain" />
+      <img src="/finmate.png" alt="Finmate AI" className="w-[78%] h-[78%] object-contain" />
     </div>
   );
 }
@@ -115,7 +115,7 @@ function GreetingCard({ name, onPick }: { name: string; onPick: (text: string) =
     <div className="flex items-end gap-4 rounded-2xl border border-emerald-100 bg-gradient-to-b from-emerald-50 to-white px-6 pt-5 overflow-hidden">
       <div className="flex-1 min-w-0 pb-5 flex flex-col gap-4">
         <div>
-          <h3 className="text-lg font-bold text-slate-900">Chào {name || 'bạn'}, mình là Vunli!</h3>
+          <h3 className="text-lg font-bold text-slate-900">Chào {name || 'bạn'}, mình là Finmate!</h3>
           <p className="text-sm text-slate-600 mt-1 leading-relaxed">
             Hỏi mình bất cứ điều gì về chi tiêu, ngân sách hay mục tiêu tiết kiệm của bạn nhé.
           </p>
@@ -130,7 +130,7 @@ function GreetingCard({ name, onPick }: { name: string; onPick: (text: string) =
         </div>
       </div>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/mascot.png" alt="Vunli" className="w-28 flex-shrink-0 -mb-1" />
+      <img src="/mascot.png" alt="Finmate" className="w-28 flex-shrink-0 -mb-1" />
     </div>
   );
 }
@@ -1197,7 +1197,7 @@ function HITLModal({ proposalIds, onClose, onResolved }: HITLModalProps) {
           <div className="flex items-center gap-2.5">
             <AiAvatar className="w-8 h-8" />
             <h3 className="font-semibold text-slate-900">
-              {proposals.length > 1 ? `Xác nhận ${proposals.length} đề xuất của Vunli AI` : 'Xác nhận đề xuất của Vunli AI'}
+              {proposals.length > 1 ? `Xác nhận ${proposals.length} đề xuất của Finmate AI` : 'Xác nhận đề xuất của Finmate AI'}
             </h3>
           </div>
         </div>
@@ -1287,7 +1287,7 @@ function HITLModal({ proposalIds, onClose, onResolved }: HITLModalProps) {
 
           <div className="flex items-start gap-2 p-3 rounded-lg bg-amber-50 border border-amber-200">
             <AlertTriangle className="w-4 h-4 text-amber-500 flex-shrink-0" />
-            <p className="text-xs text-slate-500">Dữ liệu chỉ thay đổi sau khi bạn phê duyệt. Vunli AI không tự động thực hiện thay đổi.</p>
+            <p className="text-xs text-slate-500">Dữ liệu chỉ thay đổi sau khi bạn phê duyệt. Finmate AI không tự động thực hiện thay đổi.</p>
           </div>
         </div>
 
@@ -1422,7 +1422,7 @@ function renderAiText(text: string) {
 const WELCOME_MESSAGE: Message = {
   id: 0,
   role: 'ai',
-  text: 'Mình là **Vunli**, trợ lý tài chính của bạn. Mình có thể giúp bạn phân tích chi tiêu, theo dõi ngân sách và gợi ý cách tiết kiệm — cứ hỏi mình bất cứ điều gì nhé.\n\nBạn cũng có thể **nói chuyện trực tiếp** với mình, hoặc **chụp ảnh hóa đơn** để mình tự đọc bằng OCR và điền sẵn giao dịch cho bạn xác nhận.',
+  text: 'Mình là **Finmate**, trợ lý tài chính của bạn. Mình có thể giúp bạn phân tích chi tiêu, theo dõi ngân sách và gợi ý cách tiết kiệm — cứ hỏi mình bất cứ điều gì nhé.\n\nBạn cũng có thể **nói chuyện trực tiếp** với mình, hoặc **chụp ảnh hóa đơn** để mình tự đọc bằng OCR và điền sẵn giao dịch cho bạn xác nhận.',
 };
 
 function messageFromRow(r: ChatMessageOut): Message {
@@ -1812,7 +1812,7 @@ export default function AiChat() {
         role: 'ai',
         text: quotaExceeded
           ? `${err.message} Vào trang Cài đặt để xem chi tiết gói của bạn.`
-          : 'Xin lỗi, Vunli AI hiện không thể phản hồi. Vui lòng kiểm tra kết nối tới máy chủ và thử lại.',
+          : 'Xin lỗi, Finmate AI hiện không thể phản hồi. Vui lòng kiểm tra kết nối tới máy chủ và thử lại.',
       };
       setMessages(m => [...m, errMsg]);
       if (voiceMode) speakText(errMsg.text);
@@ -1919,7 +1919,7 @@ export default function AiChat() {
       <div className="p-3 sm:p-5 border-b border-slate-100 bg-white flex items-center gap-2 sm:gap-3 flex-shrink-0">
         <AiAvatar className="w-9 h-9 sm:w-11 sm:h-11 flex-shrink-0" />
         <div className="flex-1 min-w-0">
-          <h2 className="font-bold text-slate-900 text-sm sm:text-base">Vunli AI</h2>
+          <h2 className="font-bold text-slate-900 text-sm sm:text-base">Finmate AI</h2>
           <p className="text-xs text-slate-500 mt-0.5 hidden sm:flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 flex-shrink-0" />
             <span className="truncate">Sẵn sàng trò chuyện cùng bạn</span>
@@ -2058,9 +2058,9 @@ export default function AiChat() {
         {loading && (
           <div className="flex justify-start">
             <div className="bg-white border border-slate-200 shadow-sm rounded-2xl rounded-tl-md pl-4 pr-3 py-2 flex items-center gap-2">
-              <span className="text-sm text-slate-500">Vunli AI đang suy nghĩ để trả lời câu hỏi của bạn</span>
+              <span className="text-sm text-slate-500">Finmate AI đang suy nghĩ để trả lời câu hỏi của bạn</span>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/searching.png" alt="Vunli đang xử lý" className="w-14 h-[76px] object-contain -my-3.5" />
+              <img src="/searching.png" alt="Finmate đang xử lý" className="w-14 h-[76px] object-contain -my-3.5" />
               <div className="flex gap-1 items-center">
                 {[0, 1, 2].map(i => (
                   <span key={i} className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-bounce" style={{ animationDelay: `${i * 0.15}s` }} />
@@ -2082,7 +2082,7 @@ export default function AiChat() {
         {ttsError ? (
           <p className="text-center text-[11px] text-amber-600 pt-2">Không thể phát giọng nói lúc này — bạn vẫn có thể đọc câu trả lời bằng chữ.</p>
         ) : (
-          <p className="text-center text-[11px] text-slate-400 pt-2">Vunli hỗ trợ quản lý chi tiêu, không thay thế tư vấn đầu tư.</p>
+          <p className="text-center text-[11px] text-slate-400 pt-2">Finmate hỗ trợ quản lý chi tiêu, không thay thế tư vấn đầu tư.</p>
         )}
         <div className="p-4 flex gap-2.5">
           <input ref={fileInputRef} type="file" accept="image/jpeg,image/png,image/webp,.csv,.xlsx,.xls,.txt" className="hidden" onChange={handleFileSelected} />
@@ -2095,12 +2095,12 @@ export default function AiChat() {
               tap to a live shot of a receipt, not 2-3 taps through a picker. capture is
               ignored on desktop, where this just behaves like a normal image picker. */}
           <input ref={cameraInputRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={handleFileSelected} />
-          <button onClick={() => cameraInputRef.current?.click()} disabled={loading || historyLoading} title="Chụp ảnh hóa đơn — Vunli tự đọc bằng OCR"
+          <button onClick={() => cameraInputRef.current?.click()} disabled={loading || historyLoading} title="Chụp ảnh hóa đơn — Finmate tự đọc bằng OCR"
             className="w-10 h-10 rounded-full border border-emerald-200 bg-emerald-50 text-emerald-600 flex items-center justify-center transition-fast hover:bg-emerald-100 disabled:opacity-40 flex-shrink-0">
             <Camera className="w-4 h-4" />
           </button>
           {speechSupported && (
-            <button onClick={toggleListening} disabled={loading || historyLoading} title={listening ? 'Đang nghe... bấm để dừng' : 'Nói chuyện với Vunli AI (Chrome gửi âm thanh tới máy chủ Google để nhận dạng)'}
+            <button onClick={toggleListening} disabled={loading || historyLoading} title={listening ? 'Đang nghe... bấm để dừng' : 'Nói chuyện với Finmate AI (Chrome gửi âm thanh tới máy chủ Google để nhận dạng)'}
               className={`w-10 h-10 rounded-full border flex items-center justify-center transition-fast disabled:opacity-40 flex-shrink-0 ${listening ? 'border-red-300 bg-red-50 text-red-600 animate-pulse' : 'border-emerald-200 bg-emerald-50 text-emerald-600 hover:bg-emerald-100'}`}>
               <Mic className="w-4 h-4" />
             </button>
@@ -2108,7 +2108,7 @@ export default function AiChat() {
           <input type="text" value={input} onChange={e => setInput(e.target.value)}
             onKeyDown={e => e.key === 'Enter' && !e.shiftKey && sendMessage(input)}
             disabled={historyLoading}
-            placeholder="Hỏi Vunli AI về tài chính của bạn..."
+            placeholder="Hỏi Finmate AI về tài chính của bạn..."
             className="flex-1 pl-[22px] pr-4 py-2 rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500 transition-fast disabled:opacity-60" />
           <button onClick={() => sendMessage(input)} disabled={!input.trim() || loading || historyLoading}
             className="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center transition-fast hover:bg-emerald-700 disabled:opacity-40">

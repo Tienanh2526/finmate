@@ -1,8 +1,6 @@
-# Vunli — AI Agent Trợ lý Tài chính Cá nhân
+# Finmate — AI Agent Trợ lý Tài chính Cá nhân
 
-> Người dùng có hàng trăm giao dịch mỗi tháng qua ví điện tử/ngân hàng nhưng không nắm được tiền đi đâu, không lập được ngân sách — đặc biệt là sinh viên và người mới đi làm chưa có kỹ năng kiểm soát dòng tiền. Hầu hết app chỉ liệt kê sao kê thô, không giải thích, không cảnh báo, không giúp lập kế hoạch. Vunli là một AI agent trò chuyện được (kể cả bằng giọng nói), đọc dữ liệu tài chính thật của người dùng (không đoán số), chủ động cảnh báo khi sắp vượt ngân sách, và mọi giao dịch/mục tiêu AI đề xuất đều cần người dùng xác nhận trước khi ghi (Human-in-the-loop).
->
-> *Ghi chú: tên sản phẩm hiển thị là "Vunli"; một số định danh kỹ thuật nội bộ (tên database, package name, seed data...) vẫn giữ nguyên `finmate` vì đổi tên chỉ ở tầng thương hiệu/người dùng, không rename lại toàn bộ hạ tầng.*
+> Người dùng có hàng trăm giao dịch mỗi tháng qua ví điện tử/ngân hàng nhưng không nắm được tiền đi đâu, không lập được ngân sách — đặc biệt là sinh viên và người mới đi làm chưa có kỹ năng kiểm soát dòng tiền. Hầu hết app chỉ liệt kê sao kê thô, không giải thích, không cảnh báo, không giúp lập kế hoạch. Finmate là một AI agent trò chuyện được (kể cả bằng giọng nói), đọc dữ liệu tài chính thật của người dùng (không đoán số), chủ động cảnh báo khi sắp vượt ngân sách, và mọi giao dịch/mục tiêu AI đề xuất đều cần người dùng xác nhận trước khi ghi (Human-in-the-loop).
 
 ## Vấn đề (Problem)
 
@@ -13,7 +11,7 @@
 
 ## Giải pháp (Solution)
 
-Vunli là một AI agent (LangGraph + Gemini) tích hợp trong web app quản lý chi tiêu cá nhân:
+Finmate là một AI agent (LangGraph + Gemini) tích hợp trong web app quản lý chi tiêu cá nhân:
 
 - **Chat với AI agent** — hỏi bằng ngôn ngữ tự nhiên ("tháng này tôi chi nhiều nhất vào đâu?", "tôi nên để dành bao nhiêu cho quỹ dự phòng?"), agent tự chọn tool phù hợp (tra cứu DB, RAG tài liệu nội bộ, web search có trích dẫn) — **không bao giờ tự cộng/trừ số liệu trong đầu**, mọi con số đều tính bằng SQL/code. Hỗ trợ cả **giọng nói** — nói câu hỏi bằng mic, AI đọc câu trả lời lại (browser-native speech, không tốn API).
 - **Trực quan hóa động** — 5 tool vẽ biểu đồ riêng biệt theo mục đích (chi tiêu theo danh mục, thu/chi theo tháng, tiến độ mục tiêu, một danh mục theo thời gian, chi tiêu theo ngày) thay vì một tool chung — agent chọn đúng loại biểu đồ theo đúng câu hỏi, kể cả khi câu hỏi so sánh nhiều tháng/nhiều danh mục cùng lúc.
@@ -50,24 +48,24 @@ Vunli là một AI agent (LangGraph + Gemini) tích hợp trong web app quản l
 
 | Tài liệu | Nội dung |
 |---|---|
-| [Pitch Deck](docs/presentation/Vunli-Pitch-Deck.pptx) · [dàn ý & kịch bản demo](docs/presentation/README.md) | Slide Demo Day, cấu trúc 10 slide, kịch bản demo |
-| [Product Brief](docs/Vunli_Product_Brief_A2.docx) | Tóm tắt sản phẩm |
+| [Pitch Deck](docs/presentation/Finmate-Pitch-Deck.pptx) · [dàn ý & kịch bản demo](docs/presentation/README.md) | Slide Demo Day, cấu trúc 10 slide, kịch bản demo |
+| [Product Brief](docs/Finmate_Product_Brief_A2.docx) | Tóm tắt sản phẩm |
 | [Sơ đồ kiến trúc](docs/architecture_diagram.md) · [ARCHITECTURE.md](docs/ARCHITECTURE.md) | Kiến trúc hệ thống, agent loop, ERD, deploy |
-| [BA Spec](docs/ba/Vunli-BA-Spec.md) | Tài liệu Business Analysis đầy đủ |
+| [BA Spec](docs/ba/Finmate-BA-Spec.md) | Tài liệu Business Analysis đầy đủ |
 | [Luồng người dùng mẫu](docs/user-flow-mau.md) | Hành trình người dùng từ đăng ký đến báo cáo |
 | [Evaluation Report](docs/eval/report.md) | Metrics, RAG quality, latency, test case với LLM thật |
 | [Phản hồi người dùng](docs/feedback.md) | Tổng hợp feedback & kế hoạch cải tiến |
 
 ## Deploy lên Render (miễn phí)
 
-Repo có sẵn [`render.yaml`](render.yaml) (Render Blueprint) tạo 2 web service: `vunli-backend` (FastAPI) và `vunli-frontend` (Next.js). Database dùng **Neon** (Postgres free).
+Repo có sẵn [`render.yaml`](render.yaml) (Render Blueprint) tạo 2 web service: `finmate-backend` (FastAPI) và `finmate-frontend` (Next.js). Database dùng **Neon** (Postgres free).
 
 1. **Database** — tạo project ở https://neon.tech (region Singapore), copy *connection string* (`postgresql://...?sslmode=require`). Dán nguyên văn được, `src/config.py` tự đổi sang driver asyncpg.
 2. **Resend** — tạo API key ở https://resend.com (Render free chặn SMTP, OTP gửi qua Resend). `onboarding@resend.dev` chỉ gửi được tới email đã đăng ký tài khoản Resend; muốn gửi cho mọi người thì verify domain riêng.
 3. **Render** — https://render.com → *New* → *Blueprint* → chọn repo này. Điền các biến Render hỏi:
    - `DATABASE_URL`: URL Neon ở bước 1
-   - `CORS_ORIGINS`: `https://vunli-frontend.onrender.com`
-   - `INTERNAL_API_URL`: `https://vunli-backend.onrender.com`
+   - `CORS_ORIGINS`: `https://finmate-frontend.onrender.com`
+   - `INTERNAL_API_URL`: `https://finmate-backend.onrender.com`
    - `OPENAI_API_KEY`, `GOOGLE_API_KEY`, `TAVILY_API_KEY`, `RESEND_API_KEY`, `ADMIN_ALERT_EMAIL` (bắt buộc); các biến còn lại có thể để trống.
 4. Sau khi deploy xong, kiểm tra URL thật của 2 service (Render có thể thêm hậu tố nếu tên đã bị dùng). Nếu khác, sửa `CORS_ORIGINS` (backend) và `INTERNAL_API_URL` (frontend) rồi **Manual Deploy** lại — `INTERNAL_API_URL` được gắn lúc build nên phải build lại frontend.
 5. Mở `https://<backend>/health` → `{"status": "ok"}`, rồi mở frontend và đăng nhập bằng tài khoản demo bên dưới (`SEED_DEMO_DATA=true` tự tạo khi backend khởi động).
@@ -154,7 +152,7 @@ Chạy `python scripts/seed_db.py` cũng tạo thêm 4 tài khoản mock (`bich@
 
 ## Câu hỏi mẫu để thử (Sample queries)
 
-Đăng nhập bằng tài khoản demo ở trên, vào **Vunli AI** (`/user/ai-chat`) và thử:
+Đăng nhập bằng tài khoản demo ở trên, vào **Finmate AI** (`/user/ai-chat`) và thử:
 
 | Câu hỏi | Tool được gọi | Kết quả |
 |---|---|---|

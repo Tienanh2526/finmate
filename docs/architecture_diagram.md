@@ -1,4 +1,4 @@
-# Architecture Diagram — Vunli
+# Architecture Diagram — Finmate
 
 ## System Overview
 

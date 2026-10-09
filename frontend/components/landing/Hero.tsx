@@ -23,7 +23,7 @@ export function Hero() {
           </h1>
 
           <p className="mt-5 max-w-[480px] text-[17px] leading-relaxed text-emerald-50">
-            Hết tháng không biết tiền đi đâu? Vunli tự động phân loại giao dịch,
+            Hết tháng không biết tiền đi đâu? Finmate tự động phân loại giao dịch,
             theo dõi ngân sách và chủ động nhắc bạn trước khi vượt chi — để bạn
             luôn biết tiền của mình đang ở đâu.
           </p>
@@ -51,7 +51,7 @@ export function Hero() {
         <div className="relative flex items-center justify-center lg:justify-end">
           <img
             src="/hero-dashboard-laptop.png"
-            alt="Dashboard quản lý tài chính Vunli hiển thị trên máy tính"
+            alt="Dashboard quản lý tài chính Finmate hiển thị trên máy tính"
             width={1536}
             height={1024}
             className="h-auto w-full max-w-[620px] drop-shadow-[0_24px_36px_rgba(3,45,31,0.28)]"

@@ -2,7 +2,7 @@
 
 ## Files
 
-- [`Vunli-Pitch-Deck.pptx`](Vunli-Pitch-Deck.pptx) — Slide thuyết trình Demo Day
+- [`Finmate-Pitch-Deck.pptx`](Finmate-Pitch-Deck.pptx) — Slide thuyết trình Demo Day
 - Video demo sản phẩm: https://www.youtube.com/watch?v=AwDKn7oMP7Y
 
 ## Pitch Deck Structure (10 slides)
@@ -11,7 +11,7 @@ Nội dung bên dưới là tài liệu nguồn để dựng slide — copy/di�
 
 ### 1. Title
 
-**Vunli** — Trợ lý tài chính cá nhân AI
+**Finmate** — Trợ lý tài chính cá nhân AI
 Team 212 — Tứ Quý
 
 ### 2. Problem
@@ -22,7 +22,7 @@ Team 212 — Tứ Quý
 
 ### 3. Solution
 
-Vunli là trợ lý tài chính cá nhân dùng AI agent (LangGraph), trò chuyện tự nhiên bằng tiếng Việt, với các nguyên tắc thiết kế cốt lõi:
+Finmate là trợ lý tài chính cá nhân dùng AI agent (LangGraph), trò chuyện tự nhiên bằng tiếng Việt, với các nguyên tắc thiết kế cốt lõi:
 
 - **Số liệu tính bằng code, không phải LLM đoán** — mọi tổng thu/chi, tình trạng ngân sách, dự báo đều qua tool Python/SQL thật; LLM chỉ diễn giải, không tự bịa số.
 - **HITL (Human-in-the-loop) cho hành động có ảnh hưởng thật** — tạo giao dịch, mục tiêu tiết kiệm luôn tạo đề xuất chờ người dùng duyệt trong khung chat trước khi ghi. Riêng đặt/sửa ngân sách áp dụng ngay (không qua duyệt) vì chỉ là hạn mức theo dõi, không di chuyển tiền — vẫn ghi đầy đủ vào nhật ký audit để xem lại.
@@ -75,7 +75,7 @@ Next.js frontend (Render) ───── proxy /api/* ────▶ FastAPI b
 
 Dự án ở giai đoạn academic demo, chưa có người dùng thật ngoài team — phần này nên trình bày là **mức độ hoàn thiện kỹ thuật**, không phải traction thị trường:
 
-- Đã triển khai và chạy thật, HTTPS hợp lệ (ban đầu trên Railway với domain riêng `vunli.io.vn`, hiện deploy trên Render + Neon).
+- Đã triển khai và chạy thật, HTTPS hợp lệ (ban đầu trên Railway với domain riêng `finmate.io.vn`, hiện deploy trên Render + Neon).
 - ~400 unit/integration test pass, CI lint sạch.
 - Toàn bộ luồng chính hoạt động end-to-end với dữ liệu thật: đăng ký (OTP email thật), đăng nhập, giao dịch, ngân sách, mục tiêu, báo cáo, chat AI, OCR, import CSV, đồng bộ SePay, admin oversight.
 - Nhiều vòng phát hiện & vá lỗi bảo mật thật trong quá trình phát triển (rò rỉ PII qua tính năng liên kết ngân hàng, thiếu guardrail phạm vi hội thoại AI...) — cho thấy quy trình review nghiêm túc, không chỉ ship tính năng.

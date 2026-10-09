@@ -72,7 +72,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     yearlyPrice: '990.000đ',
     yearlyUnit: '/năm',
     yearlyNote: '≈ 82.500đ/tháng · tiết kiệm 198.000đ/năm',
-    tagline: 'Để Vunli chủ động lo cho bạn',
+    tagline: 'Để Finmate chủ động lo cho bạn',
     inheritsFrom: 'Plus',
     features: [
       'AI đọc câu trả lời bằng giọng nói — tới 60 phút/tháng',

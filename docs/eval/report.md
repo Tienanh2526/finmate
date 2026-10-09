@@ -1,6 +1,6 @@
 # Evaluation Report
 
-> Báo cáo đánh giá chất lượng sản phẩm Vunli theo tiêu chí BTC. Các test case ở mục 3 được chạy thủ công, sống, với LLM thật (Gemini) và backend/frontend thật đang chạy — không mock — bằng Playwright điều khiển trình duyệt thật, xác nhận qua screenshot thực tế tại thời điểm test.
+> Báo cáo đánh giá chất lượng sản phẩm Finmate theo tiêu chí BTC. Các test case ở mục 3 được chạy thủ công, sống, với LLM thật (Gemini) và backend/frontend thật đang chạy — không mock — bằng Playwright điều khiển trình duyệt thật, xác nhận qua screenshot thực tế tại thời điểm test.
 
 ---
 

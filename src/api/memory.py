@@ -12,7 +12,7 @@ router = APIRouter()
 
 @router.get("/memories", response_model=list[UserMemoryOut])
 async def list_memories(db: AsyncSession = Depends(get_db), user: User = Depends(get_current_user)):
-    """Everything Vunli AI has remembered about this user — never another user's,
+    """Everything Finmate AI has remembered about this user — never another user's,
     and never surfaced to admin (see ARCHITECTURE.md Security section)."""
     result = await db.execute(
         select(UserMemory).where(UserMemory.user_id == user.id).order_by(UserMemory.created_at.desc())

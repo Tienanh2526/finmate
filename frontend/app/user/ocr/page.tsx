@@ -124,12 +124,12 @@ export default function Ocr() {
         <h2 className="text-xl font-semibold text-slate-900">OCR Hóa đơn</h2>
         <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600">Nâng cao</span>
       </div>
-      <p className="text-sm text-slate-500 -mt-3">Chụp hoặc tải lên hóa đơn để Vunli AI tự động nhận dạng giao dịch</p>
+      <p className="text-sm text-slate-500 -mt-3">Chụp hoặc tải lên hóa đơn để Finmate AI tự động nhận dạng giao dịch</p>
 
       <div className="bg-amber-50 border border-amber-300 rounded-2xl p-4 flex items-start gap-2">
         <Info className="w-4 h-4 text-amber-500 flex-shrink-0" />
         <p className="text-sm text-slate-500">
-          <strong className="text-slate-900">Vunli sẽ không tự động lưu giao dịch cho đến khi bạn xác nhận.</strong> Bạn có thể chỉnh sửa thông tin trước khi lưu.
+          <strong className="text-slate-900">Finmate sẽ không tự động lưu giao dịch cho đến khi bạn xác nhận.</strong> Bạn có thể chỉnh sửa thông tin trước khi lưu.
         </p>
       </div>
 
@@ -238,7 +238,7 @@ export default function Ocr() {
             {stage === 'scanning' ? (
               <div className="py-16 text-center text-slate-400 text-sm">
                 <div className="w-8 h-8 mx-auto mb-3 rounded-full border-2 border-emerald-200 border-t-emerald-500 animate-spin" />
-                Vunli AI đang đọc hóa đơn...
+                Finmate AI đang đọc hóa đơn...
               </div>
             ) : (
               <>

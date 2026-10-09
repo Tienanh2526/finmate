@@ -23,7 +23,7 @@ export function TrustApprove() {
             bạn phê duyệt.
           </h2>
           <p className="mt-[18px] max-w-[440px] text-[15.5px] leading-[1.7] text-muted">
-            Vunli không âm thầm thay đổi dữ liệu. Mỗi hành động do AI đề xuất
+            Finmate không âm thầm thay đổi dữ liệu. Mỗi hành động do AI đề xuất
             đều hiển thị nội dung, giá trị và lý do để bạn xem trước.
           </p>
 
@@ -42,7 +42,7 @@ export function TrustApprove() {
             <Logo size={38} withWordmark={false} />
             <div>
               <div className="text-[15px] font-bold text-navy">Xem trước thay đổi</div>
-              <div className="text-[12.5px] text-muted">Vunli đang chờ quyết định của bạn</div>
+              <div className="text-[12.5px] text-muted">Finmate đang chờ quyết định của bạn</div>
             </div>
             <X className="ml-auto h-[18px] w-[18px] text-slate-300" />
           </div>
@@ -67,7 +67,7 @@ export function TrustApprove() {
           </div>
 
           <div className="mt-3.5 rounded-2xl bg-surface p-4">
-            <div className="text-[13px] font-bold text-navy">✦ Vì sao Vunli đề xuất?</div>
+            <div className="text-[13px] font-bold text-navy">✦ Vì sao Finmate đề xuất?</div>
             <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
               Giúp bạn bù phần còn thiếu và đạt mục tiêu tiết kiệm cuối tháng.
             </p>

@@ -8,12 +8,12 @@ const steps = [
   {
     icon: Mic,
     title: 'Nói chuyện trực tiếp bằng giọng nói',
-    body: 'Bấm mic và nói như đang trò chuyện — "tôi vừa chi 50k ăn sáng", "tháng này chi nhiều nhất vào đâu". Vunli nghe, tự gửi, và đọc câu trả lời lại cho bạn.',
+    body: 'Bấm mic và nói như đang trò chuyện — "tôi vừa chi 50k ăn sáng", "tháng này chi nhiều nhất vào đâu". Finmate nghe, tự gửi, và đọc câu trả lời lại cho bạn.',
   },
   {
     icon: Camera,
     title: 'Chụp ảnh hóa đơn, khỏi gõ tay',
-    body: 'Chụp hoặc tải ảnh hóa đơn — Vunli tự đọc số tiền, ngày, mô tả bằng OCR và điền sẵn giao dịch, bạn chỉ cần xem lại và xác nhận.',
+    body: 'Chụp hoặc tải ảnh hóa đơn — Finmate tự đọc số tiền, ngày, mô tả bằng OCR và điền sẵn giao dịch, bạn chỉ cần xem lại và xác nhận.',
   },
   {
     icon: ShieldCheck,
@@ -31,13 +31,13 @@ export default function GettingStarted() {
       <div className="text-center pt-4">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold uppercase tracking-wide mb-3">
           <Sparkles className="w-3.5 h-3.5" />
-          Chào mừng đến với Vunli
+          Chào mừng đến với Finmate
         </div>
         <h1 className="text-2xl font-semibold text-slate-900">
           Xin chào{fullName ? `, ${fullName}` : ''}! Bắt đầu như thế nào?
         </h1>
         <p className="text-sm text-slate-500 mt-2 max-w-lg mx-auto">
-          Chỉ mất 1 phút để hiểu cách Vunli hoạt động — sau đó bạn có thể bắt đầu theo bất kỳ cách nào phù hợp với bạn.
+          Chỉ mất 1 phút để hiểu cách Finmate hoạt động — sau đó bạn có thể bắt đầu theo bất kỳ cách nào phù hợp với bạn.
         </p>
       </div>
 
@@ -76,8 +76,8 @@ export default function GettingStarted() {
               <Receipt className="w-5 h-5 text-emerald-600" />
             </div>
             <div>
-              <p className="text-sm font-semibold text-slate-900 group-hover:text-emerald-700">Trò chuyện với Vunli AI</p>
-              <p className="text-xs text-slate-500 mt-0.5">Chưa có file sẵn cũng không sao — cứ nhắn giao dịch đầu tiên hoặc hỏi Vunli bất cứ điều gì.</p>
+              <p className="text-sm font-semibold text-slate-900 group-hover:text-emerald-700">Trò chuyện với Finmate AI</p>
+              <p className="text-xs text-slate-500 mt-0.5">Chưa có file sẵn cũng không sao — cứ nhắn giao dịch đầu tiên hoặc hỏi Finmate bất cứ điều gì.</p>
             </div>
           </button>
         </div>

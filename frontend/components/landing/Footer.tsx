@@ -52,9 +52,9 @@ export function Footer() {
         </div>
 
         <div className="mt-11 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-6">
-          <span className="text-[13px] text-slate-500">© 2026 Vunli – Team 212</span>
+          <span className="text-[13px] text-slate-500">© 2026 Finmate – Team 212</span>
           <span className="text-[13px] text-slate-500">
-            Vunli hỗ trợ quản lý chi tiêu và không thay thế tư vấn tài chính chuyên nghiệp.
+            Finmate hỗ trợ quản lý chi tiêu và không thay thế tư vấn tài chính chuyên nghiệp.
           </span>
         </div>
       </div>

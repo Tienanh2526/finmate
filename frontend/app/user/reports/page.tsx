@@ -206,7 +206,7 @@ export default function Reports() {
         <div className="flex items-start gap-3">
           <div className="w-9 h-9 rounded-xl bg-violet-100 flex items-center justify-center flex-shrink-0"><Bot className="w-5 h-5 text-violet-600" /></div>
           <div className="flex-1">
-            <p className="text-sm font-bold text-violet-900 mb-1">Nhận xét từ Vunli AI</p>
+            <p className="text-sm font-bold text-violet-900 mb-1">Nhận xét từ Finmate AI</p>
             <p className="text-sm text-violet-800 leading-relaxed">
               Chi tiêu tháng này {expenseChange >= 0 ? 'tăng' : 'giảm'} <strong>{Math.abs(expenseChange)}%</strong> so với tháng trước
               {topIncrease && topIncrease.value - topIncrease.prev !== 0 ? (
@@ -215,7 +215,7 @@ export default function Reports() {
               {' '}Nếu duy trì tốc độ chi tiêu hiện tại, bạn dự kiến tiết kiệm được <strong>{fmt(balance)}</strong> cuối tháng.
             </p>
             <button onClick={() => handleAskAi()} className="mt-3 text-xs font-semibold text-violet-700 border border-violet-300 bg-white rounded-lg px-3 py-1.5 hover:bg-violet-50 transition-colors flex items-center gap-1.5">
-              <MessageCircle className="w-3.5 h-3.5" />Hỏi Vunli AI để biết thêm
+              <MessageCircle className="w-3.5 h-3.5" />Hỏi Finmate AI để biết thêm
             </button>
           </div>
         </div>

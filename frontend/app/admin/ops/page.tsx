@@ -63,7 +63,7 @@ export default function OpsPage() {
     const turningOff = chatEnabled.chat_enabled;
     if (turningOff) {
       const ok = await confirm(
-        'Tắt AI chat sẽ chặn toàn bộ người dùng gửi tin nhắn tới Vunli AI ngay lập tức. Bạn có chắc chắn?'
+        'Tắt AI chat sẽ chặn toàn bộ người dùng gửi tin nhắn tới Finmate AI ngay lập tức. Bạn có chắc chắn?'
       );
       if (!ok) return;
     }

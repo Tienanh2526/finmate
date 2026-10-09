@@ -19,7 +19,7 @@ export function TrustChat() {
           <div className="flex items-center gap-2.5 border-b border-slate-100 pb-3.5">
             <Logo size={34} withWordmark={false} />
             <div>
-              <div className="text-sm font-bold text-navy">Vunli AI</div>
+              <div className="text-sm font-bold text-navy">Finmate AI</div>
               <div className="text-xs text-muted">Đang phân tích dữ liệu của bạn</div>
             </div>
           </div>
@@ -63,7 +63,7 @@ export function TrustChat() {
             Bạn hiểu được câu chuyện phía sau.
           </h2>
           <p className="mt-4 max-w-[440px] text-[15px] leading-[1.7] text-slate-400">
-            Hỏi Vunli như đang trò chuyện với một người bạn hiểu rõ tài chính
+            Hỏi Finmate như đang trò chuyện với một người bạn hiểu rõ tài chính
             của bạn — mọi câu trả lời đều dựa trên đúng dữ liệu tài khoản của
             bạn, không phải suy đoán.
           </p>

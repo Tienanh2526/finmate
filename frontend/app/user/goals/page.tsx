@@ -183,7 +183,7 @@ function ContributeModal({ goal, onClose, onSaved }: { goal: Goal; onClose: () =
         <div className="w-full max-w-sm rounded-2xl bg-white shadow-xl overflow-hidden">
           <div className="bg-gradient-to-b from-emerald-50 to-white px-6 pt-6 pb-2 flex flex-col items-center text-center gap-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/happy.png" alt="Vunli ăn mừng" className="w-28" />
+            <img src="/happy.png" alt="Finmate ăn mừng" className="w-28" />
             <h3 className="text-lg font-bold text-slate-900 mt-1">Chúc mừng, bạn làm được rồi!</h3>
             <p className="text-sm text-slate-600 leading-relaxed">
               Mục tiêu <strong className="text-slate-900">&quot;{completedGoal.name}&quot;</strong> đã hoàn thành 100%.
@@ -282,12 +282,12 @@ export default function Goals() {
         <div className="flex items-start gap-3">
           <Bot className="w-5 h-5 text-emerald-600 flex-shrink-0" />
           <div>
-            <p className="text-sm font-semibold text-slate-900 mb-1">Vunli AI gợi ý</p>
+            <p className="text-sm font-semibold text-slate-900 mb-1">Finmate AI gợi ý</p>
             <p className="text-sm text-slate-500 leading-relaxed">
-              Hỏi Vunli AI để nhận đề xuất tiết kiệm cụ thể dựa trên chi tiêu thực tế của bạn.
+              Hỏi Finmate AI để nhận đề xuất tiết kiệm cụ thể dựa trên chi tiêu thực tế của bạn.
             </p>
             <button onClick={() => router.push('/user/ai-chat')} className="mt-2 text-xs font-semibold uppercase tracking-wide text-emerald-700 border border-emerald-200 bg-emerald-50 rounded-xl px-3 py-1 hover:bg-emerald-100 transition-fast">
-              Hỏi Vunli AI thêm
+              Hỏi Finmate AI thêm
             </button>
           </div>
         </div>

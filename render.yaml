@@ -1,6 +1,6 @@
 # Render Blueprint — New > Blueprint > chọn repo này. Tạo 2 web service (free):
-#   vunli-backend  (FastAPI, Dockerfile ở gốc repo)
-#   vunli-frontend (Next.js, frontend/Dockerfile)
+#   finmate-backend  (FastAPI, Dockerfile ở gốc repo)
+#   finmate-frontend (Next.js, frontend/Dockerfile)
 # Database dùng Postgres ngoài (Neon free) — dán URL vào DATABASE_URL, dạng
 # postgresql://...?sslmode=require dùng được nguyên văn (src/config.py tự chuyển
 # sang driver asyncpg).
@@ -8,7 +8,7 @@
 
 services:
   - type: web
-    name: vunli-backend
+    name: finmate-backend
     runtime: docker
     plan: free
     region: singapore
@@ -26,7 +26,7 @@ services:
         generateValue: true
       - key: OTP_DEBUG
         value: "false"
-      # URL của vunli-frontend, vd https://vunli-frontend.onrender.com
+      # URL của finmate-frontend, vd https://finmate-frontend.onrender.com
       - key: CORS_ORIGINS
         sync: false
       - key: AUTH_COOKIE_SAMESITE
@@ -64,7 +64,7 @@ services:
       - key: LANGCHAIN_TRACING_V2
         value: "true"
       - key: LANGCHAIN_PROJECT
-        value: vunli-agent
+        value: finmate-agent
       - key: SEPAY_MODE
         value: test
       - key: SEPAY_API_TOKEN
@@ -73,7 +73,7 @@ services:
         sync: false
 
   - type: web
-    name: vunli-frontend
+    name: finmate-frontend
     runtime: docker
     plan: free
     region: singapore
@@ -81,7 +81,7 @@ services:
     dockerfilePath: ./Dockerfile
     dockerContext: .
     envVars:
-      # URL công khai của vunli-backend, vd https://vunli-backend.onrender.com —
+      # URL công khai của finmate-backend, vd https://finmate-backend.onrender.com —
       # dùng lúc BUILD (next.config.ts rewrite /api/*), đổi xong phải redeploy.
       - key: INTERNAL_API_URL
         sync: false

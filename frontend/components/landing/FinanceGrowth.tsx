@@ -23,7 +23,7 @@ export function FinanceGrowth() {
           <div className="absolute inset-x-[8%] bottom-[5%] h-[28%] rounded-full bg-emerald-300/25 blur-3xl" />
           <img
             src="/landing-finance-growth.png"
-            alt="Mascot Vunli minh hoạ các biểu đồ tăng trưởng tài chính"
+            alt="Mascot Finmate minh hoạ các biểu đồ tăng trưởng tài chính"
             width={1572}
             height={1001}
             className="relative h-auto w-full drop-shadow-[0_24px_40px_rgba(4,116,83,0.16)]"
@@ -38,7 +38,7 @@ export function FinanceGrowth() {
             Biến những con số rời rạc thành quyết định rõ ràng.
           </h2>
           <p className="mt-5 text-[15px] leading-7 text-muted">
-            Vunli gom giao dịch, ngân sách và mục tiêu vào một góc nhìn dễ hiểu để bạn biết điều gì đang diễn ra và nên làm gì tiếp theo.
+            Finmate gom giao dịch, ngân sách và mục tiêu vào một góc nhìn dễ hiểu để bạn biết điều gì đang diễn ra và nên làm gì tiếp theo.
           </p>
 
           <ul className="mt-7 space-y-3.5">

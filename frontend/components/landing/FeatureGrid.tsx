@@ -13,7 +13,7 @@ const features: Feature[] = [
     icon: MessageSquareText,
     title: "AI Agent trò chuyện 24/7",
     description:
-      "Hỏi bất cứ điều gì về chi tiêu, ngân sách, mục tiêu — Vunli trả lời bằng số liệu thật, có trích dẫn nguồn.",
+      "Hỏi bất cứ điều gì về chi tiêu, ngân sách, mục tiêu — Finmate trả lời bằng số liệu thật, có trích dẫn nguồn.",
   },
   {
     icon: FileSpreadsheet,
@@ -30,7 +30,7 @@ const features: Feature[] = [
     icon: Target,
     title: "Ngân sách & mục tiêu tiết kiệm",
     description:
-      "Đặt hạn mức chi tiêu, Vunli chủ động cảnh báo khi bạn chạm mốc 90% và 100%.",
+      "Đặt hạn mức chi tiêu, Finmate chủ động cảnh báo khi bạn chạm mốc 90% và 100%.",
   },
   {
     icon: ShieldCheck,

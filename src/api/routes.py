@@ -345,7 +345,7 @@ def _serialize_widget(
     """Encode whichever ONE widget this turn produced (see _pick_single_widget) as
     ChatMessage.widget_json, so reloading chat history can show it again instead of
     only the message text surviving — otherwise every chart/dashboard/list a user saw
-    disappears the moment they refresh the page or navigate back to Vunli AI."""
+    disappears the moment they refresh the page or navigate back to Finmate AI."""
     widgets = {
         "top_expense_compare": top_expense_compare,
         "chart_data": chart_data,
@@ -1008,8 +1008,8 @@ def _tool_call_rows(agent_log_id: int, tracker: ToolCallTracker) -> list[AgentTo
     ]
 
 
-_CHAT_MAINTENANCE_DETAIL = "Vunli AI đang tạm dừng phục vụ để bảo trì. Vui lòng thử lại sau."
-_CHAT_PROVIDER_DOWN_DETAIL = "Vunli AI đang gặp sự cố kết nối với nhà cung cấp AI. Hệ thống sẽ tự thử lại sau ít phút."
+_CHAT_MAINTENANCE_DETAIL = "Finmate AI đang tạm dừng phục vụ để bảo trì. Vui lòng thử lại sau."
+_CHAT_PROVIDER_DOWN_DETAIL = "Finmate AI đang gặp sự cố kết nối với nhà cung cấp AI. Hệ thống sẽ tự thử lại sau ít phút."
 
 
 @dataclass

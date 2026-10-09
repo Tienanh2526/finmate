@@ -394,7 +394,7 @@ async def change_password(
     if user.auth_provider == AuthProvider.google:
         raise HTTPException(
             status_code=400,
-            detail="Tài khoản Google không có mật khẩu Vunli. Vui lòng quản lý mật khẩu tại Google.",
+            detail="Tài khoản Google không có mật khẩu Finmate. Vui lòng quản lý mật khẩu tại Google.",
         )
     if not verify_password(payload.current_password, user.password_hash):
         raise HTTPException(status_code=401, detail="Mật khẩu hiện tại không đúng")

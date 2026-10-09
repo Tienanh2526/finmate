@@ -1,5 +1,5 @@
 # BÁO CÁO TỔNG HỢP PHẢN HỒI NGƯỜI DÙNG & KẾ HOẠCH CẢI TIẾN
-**Dự án:** Vunli AI — Trợ lý Quản lý Tài chính Cá nhân Thông minh  
+**Dự án:** Finmate AI — Trợ lý Quản lý Tài chính Cá nhân Thông minh  
 **Đợt thử nghiệm:** Beta Cohort 1 (Cộng đồng AI20K - Cohort 3) &middot; Tháng 08/2026
 
 ---

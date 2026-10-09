@@ -201,7 +201,7 @@ async def _check_cost_circuit_breaker(db: AsyncSession, daily_cost: float | None
     await db.commit()
     logger.warning("Cost circuit breaker tripped: daily_cost=%.4f >= limit=%.4f — AI chat auto-disabled", daily_cost, limit)
     await _send_alert_email(
-        "[Vunli] AI chat đã TỰ ĐỘNG TẮT — vượt ngân sách chi phí",
+        "[Finmate] AI chat đã TỰ ĐỘNG TẮT — vượt ngân sách chi phí",
         f"Chi phí AI hôm nay (${daily_cost:.4f}) đã vượt ngưỡng tự tắt (${limit:.2f}) cấu hình ở trang "
         "Vận hành. AI chat đã bị tắt cho toàn bộ người dùng để tránh phát sinh thêm chi phí — cần vào "
         "trang Vận hành để xem xét nguyên nhân rồi bật lại thủ công, hệ thống sẽ không tự bật lại.",
@@ -220,7 +220,7 @@ async def check_and_send_alerts(db: AsyncSession) -> None:
         await _fire(
             db,
             alert,
-            f"[Vunli] {alert['label']} ở mức {alert['status']}",
+            f"[Finmate] {alert['label']} ở mức {alert['status']}",
             f"{alert['message']}. Giá trị: {alert['value']} {alert['unit']}; "
             f"ngưỡng: {alert['threshold']} {alert['unit']}.",
         )

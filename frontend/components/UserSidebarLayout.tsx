@@ -9,7 +9,7 @@ import {
   type Notification, type Subscription,
   PLANS_MODAL_EVENT, getSubscription, listNotifications, markAllNotificationsRead, markNotificationRead,
 } from '@/lib/api';
-import { askVunliAi } from '@/lib/chatHandoff';
+import { askFinmateAi } from '@/lib/chatHandoff';
 import { BackToTop } from './BackToTop';
 import { PlansModal } from './PlansModal';
 
@@ -34,7 +34,7 @@ const navItems = [
   { href: '/user/reports', label: 'Báo cáo', icon: <ChartIcon /> },
   { href: '/user/goals', label: 'Mục tiêu', icon: <GoalIcon /> },
   { href: '/user/wallet', label: 'Ví điện tử', icon: <WalletNavIcon /> },
-  { href: '/user/ai-chat', label: 'Vunli AI', icon: <AiIcon />, badge: 'AI', highlight: true },
+  { href: '/user/ai-chat', label: 'Finmate AI', icon: <AiIcon />, badge: 'AI', highlight: true },
   { href: '/user/usage', label: 'Mức sử dụng', icon: <UsageIcon /> },
   { href: '/user/settings', label: 'Cài đặt', icon: <SettingsIcon /> },
 ] as const;
@@ -50,7 +50,7 @@ const secondaryItems = [
 const mobileTabItems = [
   { href: '/user/dashboard', label: 'Tổng quan', icon: <HomeIcon /> },
   { href: '/user/transactions', label: 'Giao dịch', icon: <TxIcon /> },
-  { href: '/user/ai-chat', label: 'Vunli AI', icon: <AiIcon />, center: true },
+  { href: '/user/ai-chat', label: 'Finmate AI', icon: <AiIcon />, center: true },
   { href: '/user/wallet', label: 'Ví', icon: <WalletNavIcon /> },
 ] as const;
 
@@ -183,9 +183,9 @@ function NotificationBell({
                       <p className="text-[11px] text-slate-400 mt-1">{timeAgo(n.created_at)}</p>
                       <div className="mt-2 flex items-center gap-2 flex-wrap">
                         <button
-                          onClick={() => { handleMarkRead(n); setOpen(false); askVunliAi(router, `${n.title}: ${n.body} Bạn giúp tôi xử lý việc này được không?`); }}
+                          onClick={() => { handleMarkRead(n); setOpen(false); askFinmateAi(router, `${n.title}: ${n.body} Bạn giúp tôi xử lý việc này được không?`); }}
                           className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-white bg-gradient-to-r from-emerald-500 to-emerald-600 shadow-sm shadow-emerald-500/30 hover:shadow-md hover:shadow-emerald-500/40 hover:from-emerald-500 hover:to-emerald-700 transition-all">
-                          <MessageCircle className="w-3 h-3" /> Hỏi Vunli AI
+                          <MessageCircle className="w-3 h-3" /> Hỏi Finmate AI
                         </button>
                         <Link href={NOTIF_REF_HREF[n.ref_type] ?? '#'} onClick={() => { handleMarkRead(n); setOpen(false); }}
                           className="text-[11px] font-semibold text-rhythm-900 hover:underline">
@@ -300,9 +300,9 @@ export default function UserSidebarLayout({ logout, children }: Props) {
         <div className={`flex items-center border-b border-slate-100 h-16 ${collapsed ? 'justify-center px-0' : 'justify-between px-4'}`}>
           {!collapsed && (
             <div className="flex items-center gap-2.5 min-w-0">
-              <img src="/logo.png" alt="Vunli" className="w-8 h-8 rounded-lg flex-shrink-0 object-cover" />
+              <img src="/logo.png" alt="Finmate" className="w-8 h-8 rounded-lg flex-shrink-0 object-cover" />
               <div className="min-w-0">
-                <span className="font-bold text-base text-slate-900 truncate block">Vunli</span>
+                <span className="font-bold text-base text-slate-900 truncate block">Finmate</span>
                 <div className="text-xs text-slate-400 truncate">Tài khoản cá nhân</div>
               </div>
             </div>
@@ -366,7 +366,7 @@ export default function UserSidebarLayout({ logout, children }: Props) {
         {/* Top bar */}
         <header className="bg-white border-b border-slate-100 px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3 flex-shrink-0">
           <div className="flex items-center gap-3 min-w-0">
-            <img src="/logo.png" alt="Vunli" className="lg:hidden w-8 h-8 rounded-lg flex-shrink-0 object-cover" />
+            <img src="/logo.png" alt="Finmate" className="lg:hidden w-8 h-8 rounded-lg flex-shrink-0 object-cover" />
             <div className="min-w-0">
               <h2 className="font-semibold text-slate-900 text-base truncate">
                 Xin chào, <span className="text-rhythm-900">{fullName ?? '...'}</span> 👋
